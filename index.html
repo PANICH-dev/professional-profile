@@ -7,13 +7,13 @@
     <title>PANICH TIMAYOM | Business Systems Analyst Portfolio</title>
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="PANICH TIMAYOM - Business Systems Analyst specializing in Business Analysis, Process Design, System Development, Data & BI, and Digital Transformation.">
+    <meta name="description" content="PANICH TIMAYOM - Business Systems Analyst specializing in Business Analysis, Process Design, Enterprise Web Applications, Data & BI, and Digital Transformation.">
     <meta name="author" content="PANICH TIMAYOM">
-    <meta name="keywords" content="Business Systems Analyst, Business Analyst, System Analyst, Solution Design, Digital Transformation, RIZENIC ERP, XPEL, TERN TMS">
+    <meta name="keywords" content="Business Systems Analyst, Business Analyst, System Analyst, Solution Design, Digital Transformation, RIZENIC ERP, XPEL, TERN TMS, HRM">
 
     <!-- Open Graph for Social Sharing -->
     <meta property="og:title" content="PANICH TIMAYOM | Business Systems Analyst Portfolio">
-    <meta property="og:description" content="I turn business problems into practical digital systems. View my Business Analysis & System Design Portfolio.">
+    <meta property="og:description" content="วิเคราะห์งานข้ามฝ่าย แล้วออกแบบระบบที่พาข้อมูลจากหน้างานไปถึงบัญชี — View Business Analysis & Enterprise System Portfolio.">
     <meta property="og:type" content="website">
 
     <!-- CDNs -->
@@ -23,9 +23,31 @@
     <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <style>
+    
+<style>
+        /* Readability: keep body copy comfortable and make project stories scannable. */
+        body { font-size: 16px; line-height: 1.65; }
+        h1, h2 { line-height: 1.2; }
+        h3, h4 { line-height: 1.35; }
+        section p.text-xs { font-size: .875rem; line-height: 1.7; }
+        section p.text-sm { line-height: 1.75; }
+        section figcaption { line-height: 1.65; }
+        .case-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 64rem; margin: 0 auto 3rem; }
+        .case-summary__card { padding: 1.25rem; border: 1px solid; border-radius: 1.25rem; background: #fff; }
+        .case-summary__card h3 { margin: .35rem 0 .55rem; font-size: 1rem; font-weight: 800; color: #0f172a; }
+        .case-summary__card p { margin: 0; color: #475569; font-size: .9rem; line-height: 1.7; }
+        .case-summary__label { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .case-summary__problem { border-color: #fecaca; background: #fff7f7; }
+        .case-summary__problem .case-summary__label { color: #be123c; }
+        .case-summary__solution { border-color: #bfdbfe; background: #eff6ff; }
+        .case-summary__solution .case-summary__label { color: #1d4ed8; }
+        .case-summary__outcome { border-color: #bbf7d0; background: #f0fdf4; }
+        .case-summary__outcome .case-summary__label { color: #15803d; }
+        @media (max-width: 767px) { .case-summary { grid-template-columns: 1fr; gap: .75rem; margin-bottom: 2rem; } .case-summary__card { padding: 1rem; } }
+        @media print { .case-summary, .case-summary__card { break-inside: avoid; page-break-inside: avoid; } }
+
         :root {
             --navy: #0F172A;
             --blue: #2563EB;
@@ -118,55 +140,45 @@
         .dot-yellow { background:#F59E0B; }
         .dot-green { background:#10B981; }
 
-        .card-stack {
-            position: relative;
-            width: min(320px, 85vw);
-            height: 210px;
-            cursor: pointer;
+        .zoomable-img {
+            cursor: zoom-in;
+            transition: opacity .2s ease;
         }
-
-        .card-stack img { width: 100%; height: 100%; object-fit: cover; }
-
-        .card-back, .card-front {
-            position: absolute;
-            inset: 0;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 1px solid #334155;
-            transition: .45s ease;
+        .zoomable-img:hover {
+            opacity: 0.94;
         }
-
-        .card-back { transform: translate(18px, 12px) rotate(5deg); opacity: .85; }
-        .card-front { z-index: 2; }
-
-        .card-stack:hover .card-back { transform: translate(48px, 18px) rotate(8deg); }
-        .card-stack:hover .card-front { transform: translate(-12px, -5px) rotate(-3deg); opacity: 0.85; }
 
         .mobile-menu { display: none; }
         .mobile-menu.active { display: block; }
 
-        /* การตั้งค่าหน้า PDF / Print ให้สวยงามแบบ Resume */
+        /* การตั้งค่าหน้า PDF / Print ให้สวยงามและตัวอักษรไม่จม */
         @media print {
             @page { margin: 1cm; size: A4 portrait; }
-            body { background: white !important; color: #111 !important; font-size: 11pt !important; }
-            nav, .mobile-menu, .no-print, button, .blur-3xl { display: none !important; }
-            
-            section { padding: 20px 0 !important; page-break-inside: auto; border: none !important; background: white !important; }
-            
-            /* ป้องกันการถูกตัดหน้ากระดาษ */
-            .soft-card, .browser, img, .grid > div, .card-stack { page-break-inside: avoid; break-inside: avoid; }
+            body { background: white !important; color: #111 !important; font-size: 10.5pt !important; }
+            nav, .mobile-menu, .no-print, button:not(.tern-zoom), .blur-3xl, dialog { display: none !important; }
+            button.tern-zoom { display: block !important; border: none !important; padding: 0 !important; }
+
+            section { padding: 18px 0 !important; page-break-inside: auto; border-bottom: 1px solid #e2e8f0 !important; background: white !important; }
+
+            /* ป้องกันการถูกตัดครึ่งกล่องเนื้อหา */
+            .soft-card, .browser, figure, article, .grid > div { page-break-inside: avoid; break-inside: avoid; }
             h1, h2, h3, h4 { page-break-after: avoid; }
-            
-            /* ปรับสีที่ซ่อนตัวหนังสือตอนปริ้นท์ให้เป็นสีดำ */
+
+            /* ปรับพื้นหลังเข้มให้เป็นพื้นขาวขอบเทาตอนพิมพ์ */
             .text-white, .text-slate-300, .text-slate-400 { color: #333 !important; }
-            .bg-\[\#0F172A\] { background: white !important; border: 1px solid #ddd !important; box-shadow: none !important; }
+            .bg-\[\#0F172A\], .bg-slate-900, .print-light-box {
+                background: white !important;
+                background-image: none !important;
+                border: 1px solid #cbd5e1 !important;
+                box-shadow: none !important;
+            }
             .gradient-text { background: none; color: #0F172A; -webkit-text-fill-color: #0F172A; }
-            
+
             .text-blue-400 { color: #1e40af !important; }
             .text-emerald-400 { color: #065f46 !important; }
             .text-amber-400 { color: #92400e !important; }
             .text-purple-400, .text-violet-400, .text-indigo-400 { color: #5b21b6 !important; }
-            /* จัด Layout รูปภาพและเงาใหม่สำหรับหน้ากระดาษ */
+
             img { max-width: 100% !important; border: 1px solid #eee; border-radius: 8px !important; box-shadow: none !important; }
             .shadow-xl, .shadow-2xl, .shadow-sm { box-shadow: none !important; }
         }
@@ -191,16 +203,17 @@
             <!-- Desktop Links -->
             <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
                 <a href="#overview" class="hover:text-blue-600 transition">Overview</a>
-                
+
                 <!-- Projects Dropdown Anchor -->
-                <div class="relative group">
+                <div class="relative group py-2">
                     <a href="#projects" class="hover:text-blue-600 transition font-bold flex items-center gap-1">
                         Projects <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
                     </a>
-                    <div class="absolute top-full left-0 w-56 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 hidden group-hover:block group-focus-within:block transition-all">
-                        <a href="#rizenic" class="block px-4 py-2 text-xs hover:bg-slate-50 font-bold text-slate-800">01 — RIZENIC ERP</a>
+                    <div class="absolute top-full left-0 w-64 bg-white border border-slate-200 rounded-2xl shadow-xl py-2 hidden group-hover:block group-focus-within:block transition-all">
+                        <a href="#rizenic" class="block px-4 py-2 text-xs hover:bg-slate-50 font-bold text-slate-800">01 — RIZENIC ERP &amp; LINE API</a>
                         <a href="#tms" class="block px-4 py-2 text-xs hover:bg-slate-50 font-bold text-slate-800">02 — TERN Logistics TMS</a>
-                        <a href="#xpel" class="block px-4 py-2 text-xs hover:bg-slate-50 font-bold text-slate-800">03 — XPEL Platform</a>
+                        <a href="#xpel" class="block px-4 py-2 text-xs hover:bg-slate-50 font-bold text-slate-800">03 — XPEL O2O Platform</a>
+                        <a href="#hr-portfolio" class="block px-4 py-2 text-xs hover:bg-slate-50 font-bold text-slate-800 border-t border-slate-100 mt-1 pt-2">04 — HRM &amp; Shift Operations</a>
                     </div>
                 </div>
 
@@ -221,9 +234,10 @@
         <div id="mobileMenu" class="mobile-menu md:hidden border-t border-slate-100 py-4">
             <div class="flex flex-col gap-1 text-sm">
                 <a href="#overview" class="px-3 py-2.5 rounded-lg hover:bg-slate-50">Overview</a>
-                <a href="#rizenic" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 font-bold text-blue-600">01 — RIZENIC ERP</a>
+                <a href="#rizenic" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 font-bold text-blue-600">01 — RIZENIC ERP &amp; LINE API</a>
                 <a href="#tms" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 font-bold text-slate-800">02 — TERN Logistics TMS</a>
-                <a href="#xpel" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 font-bold text-slate-800">03 — XPEL Platform</a>
+                <a href="#xpel" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 font-bold text-slate-800">03 — XPEL O2O Platform</a>
+                <a href="#hr-portfolio" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 font-bold text-slate-800">04 — HRM &amp; Shift Operations</a>
                 <a href="#how-i-work" class="px-3 py-2.5 rounded-lg hover:bg-slate-50">How I Work</a>
                 <a href="#capabilities" class="px-3 py-2.5 rounded-lg hover:bg-slate-50">Capabilities</a>
                 <a href="#techstack" class="px-3 py-2.5 rounded-lg hover:bg-slate-50">Technology</a>
@@ -262,32 +276,36 @@
             <p class="text-base md:text-lg text-slate-500 font-medium mb-6">
                 Business Systems Analyst <span class="mx-2 text-slate-300">•</span>
                 Digital Transformation <span class="mx-2 text-slate-300">•</span>
-                Enterprise Applications
+                Enterprise Applications &amp; Operational Excellence
             </p>
 
-            <p class="text-xl md:text-3xl font-medium text-slate-800 max-w-3xl mx-auto leading-relaxed mb-8">
+            <p class="text-xl md:text-3xl font-medium text-slate-800 max-w-3xl mx-auto leading-relaxed mb-4">
                 วิเคราะห์งานข้ามฝ่าย แล้วออกแบบระบบที่ <span class="gradient-text font-bold">พาข้อมูลจากหน้างานไปถึงบัญชี</span>
             </p>
 
+            <p class="text-sm md:text-base text-slate-500 font-light max-w-2xl mx-auto leading-relaxed mb-8">
+                เชื่อมโยงคน กระบวนการ และเทคโนโลยีเข้าด้วยกันอย่างเป็นระบบ ตั้งแต่การตกผลึกโจทย์ธุรกิจ วางพิมพ์เขียวโครงสร้างฐานข้อมูล ไปจนถึงการพัฒนาเว็บแอปพลิเคชันใช้งานจริง
+            </p>
+
             <div aria-label="Contact information" class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 mb-8 text-sm font-medium text-slate-700">
-    <a class="underline decoration-slate-300 underline-offset-4 hover:text-blue-700" href="mailto:gm_panich@hotmail.com">gm_panich@hotmail.com</a>
-    <a class="underline decoration-slate-300 underline-offset-4 hover:text-blue-700" href="tel:+66882683898">088 268 3898</a>
-    <span>กรุงเทพฯ และปริมณฑล</span>
-</div>
+                <a class="underline decoration-slate-300 underline-offset-4 hover:text-blue-700" href="mailto:gm_panich@hotmail.com">gm_panich@hotmail.com</a>
+                <a class="underline decoration-slate-300 underline-offset-4 hover:text-blue-700" href="tel:+66882683898">088 268 3898</a>
+                <span>กรุงเทพฯ และปริมณฑล</span>
+            </div>
 
             <!-- 5 Pillars -->
             <div class="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto mb-10">
                 <span class="bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-chart-line text-blue-500"></i> Business Analysis</span>
                 <span class="bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-sitemap text-indigo-500"></i> Process Design</span>
-                <span class="bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-500"></i> Solution Design</span>
-                <span class="bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-code text-emerald-500"></i> System Development</span>
-                <span class="bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-database text-purple-500"></i> Data & BI</span>
+                <span class="bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-500"></i> Solution Architecture</span>
+                <span class="bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-code text-emerald-500"></i> Web System Delivery</span>
+                <span class="bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2"><i class="fa-solid fa-database text-purple-500"></i> Data, API &amp; BI</span>
             </div>
 
             <!-- Download Resume CTA Button -->
             <div class="flex justify-center items-center gap-4 no-print">
                 <button onclick="window.print()" class="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-blue-600 text-white px-8 py-3.5 rounded-full transition font-bold text-sm shadow-lg shadow-blue-500/25 cursor-pointer">
-                    <i class="fa-solid fa-file-pdf text-base"></i> Save as PDF / Print Resume
+                    <i class="fa-solid fa-file-pdf text-base"></i> Save as PDF / Print Portfolio
                 </button>
             </div>
         </div>
@@ -301,7 +319,7 @@
 
 <div id="projects" class="bg-[#0F172A] text-white py-5 text-center no-print">
     <div class="text-xs font-bold tracking-[.25em] uppercase">Selected Case Studies</div>
-    <div class="text-[11px] text-slate-400 mt-0.5 font-light">Business Analysis • System Design • Digital Transformation</div>
+    <div class="text-[11px] text-slate-400 mt-0.5 font-light">Business Analysis • System Architecture • End-to-End Digital Transformation</div>
 </div>
 
 
@@ -320,8 +338,8 @@
                 </span>
             </div>
             <div class="text-xs font-bold text-blue-600 tracking-[.2em] uppercase mb-2">01 — DIGITAL TRANSFORMATION</div>
-            <h2 class="text-3xl md:text-5xl font-extrabold text-[#0F172A] mb-4">RIZENIC ERP & Operations Platform</h2>
-            <p class="text-slate-500 font-light max-w-2xl mx-auto">End-to-end operational transformation from fragmented manual processes to a centralized digital platform.</p>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-[#0F172A] mb-4">RIZENIC ERP &amp; Operations Platform</h2>
+            <p class="text-slate-500 font-light max-w-2xl mx-auto">End-to-end operational transformation from fragmented manual processes to a centralized multi-branch digital platform.</p>
         </div>
 
         <!-- Role Banner -->
@@ -333,15 +351,15 @@
             <div class="grid md:grid-cols-3 gap-6">
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-wider mb-1 text-slate-800">Business Analysis</h4>
-                    <p class="text-xs text-slate-600 font-light">Requirement Gathering • Process Analysis • Business Rules Mapping</p>
+                    <p class="text-xs text-slate-600 font-light">Stakeholder Alignment • Process Analysis • Business Rules Mapping</p>
                 </div>
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-wider mb-1 text-slate-800">System Design</h4>
-                    <p class="text-xs text-slate-600 font-light">Workflow Optimization • Data Modeling • System Architecture</p>
+                    <p class="text-xs text-slate-600 font-light">Workflow Optimization • Relational Data Modeling • Role-Based Security</p>
                 </div>
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-wider mb-1 text-slate-800">Implementation</h4>
-                    <p class="text-xs text-slate-600 font-light">Web App Development • Database • Automation • BI Dashboards</p>
+                    <p class="text-xs text-slate-600 font-light">Custom Web App • PostgreSQL • LINE Messaging API • BI Dashboards</p>
                 </div>
             </div>
         </div>
@@ -352,23 +370,24 @@
                 <div class="soft-card bg-white border border-slate-200 p-6 rounded-2xl">
                     <h3 class="text-xs font-bold text-rose-600 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Business Problem</h3>
                     <p class="text-sm text-slate-600 font-light leading-relaxed">
-                        ศูนย์บริการมีขั้นตอนการรับรถและสั่งซื้ออะไหล่ที่ซับซ้อน ข้อมูลกระจัดกระจายอยู่ในกระดาษและ Excel ทำให้เกิดปัญหา Data Silos ฝ่ายบริหารไม่สามารถเห็นภาพรวมของงาน (WIP) และต้นทุนได้แบบ Real-time นำไปสู่ปัญหาความล่าช้าและการรับงานเกินความจุอู่
+                        ศูนย์บริการมีขั้นตอนการรับรถและสั่งซื้ออะไหล่ที่ซับซ้อน ข้อมูลกระจัดกระจายอยู่ในกระดาษและ Excel ทำให้เกิดปัญหา Data Silos พนักงานต้องคอยตอบแชทอัปเดตลูกค้าด้วยมือ ส่วนฝ่ายบริหารไม่สามารถเห็นภาพรวมของงานค้าง (WIP) และต้นทุนได้แบบ Real-time นำไปสู่ความล่าช้าและการรับงานเกินความจุอู่
                     </p>
                 </div>
 
                 <div class="soft-card bg-white border border-slate-200 p-6 rounded-2xl">
                     <h3 class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fa-solid fa-magnifying-glass-chart"></i> My Analysis</h3>
                     <p class="text-sm text-slate-600 font-light leading-relaxed">
-                        ลงพื้นที่ศึกษากระบวนการตั้งแต่ Service Advisor (SA) ➔ ช่าง ➔ อะไหล่ ➔ บัญชี พบว่าคอขวดเกิดจากการคีย์ข้อมูลซ้ำซ้อน จึงออกแบบ <strong>To-Be Workflow</strong> โดยใช้ Job ID เป็นแกนกลางในการเชื่อมโยงข้อมูลข้ามแผนก
+                        ลงพื้นที่ศึกษากระบวนการตั้งแต่ Service Advisor (SA) ➔ ช่าง ➔ อะไหล่ ➔ บัญชี พบว่าคอขวดเกิดจากการคีย์ข้อมูลซ้ำซ้อนและนิยามวันที่ไม่ตรงกัน จึงออกแบบ <strong>To-Be Workflow</strong> โดยใช้ Job ID เดียวเป็นแกนกลางเชื่อมโยงข้อมูลข้ามแผนกและต่อยอดสู่ระบบแจ้งเตือนอัตโนมัติ
                     </p>
                 </div>
 
                 <div class="bg-blue-50/60 border border-blue-100 p-6 rounded-2xl">
                     <h3 class="text-xs font-bold text-[#0F172A] uppercase tracking-widest mb-3 flex items-center gap-2"><i class="fa-solid fa-lightbulb text-amber-500"></i> Solution Architecture</h3>
                     <ul class="text-sm text-slate-600 space-y-2.5 font-light list-disc pl-5">
-                        <li><strong class="text-slate-800">Centralized Database:</strong> ออกแบบ Data Schema ใหม่เพื่อลดความซ้ำซ้อน</li>
-                        <li><strong class="text-slate-800">Role-Based Web Application:</strong> แยก UI และสิทธิ์ตามบทบาทผู้ใช้งาน</li>
-                        <li><strong class="text-slate-800">Automated Quota Engine:</strong> คำนวณ Capacity และโควต้าทำสีรายวันอัตโนมัติ</li>
+                        <li><strong class="text-slate-800">Centralized Database:</strong> ออกแบบ Data Schema ใหม่บน PostgreSQL เพื่อขจัดข้อมูลซ้ำซ้อน</li>
+                        <li><strong class="text-slate-800">Role-Based Web Application:</strong> แยก UI หน้าทำงานและจำกัดสิทธิ์ตามบทบาทผู้ใช้งานจริง</li>
+                        <li><strong class="text-slate-800">Automated Quota Engine:</strong> คำนวณ Capacity และโควต้าทำสีรายวันตามสาขาอัตโนมัติ</li>
+                        <li><strong class="text-slate-800">LINE API &amp; Executive Bot:</strong> ส่งการ์ดอัปเดตสถานะหาลูกค้าพร้อมลิงก์จำกัดเวลา (24 ชม.) และส่งรายงานสรุปงานค้างเข้ากลุ่มผู้บริหารอัตโนมัติ</li>
                     </ul>
                 </div>
             </div>
@@ -376,7 +395,7 @@
             <div class="space-y-6">
                 <!-- BUSINESS IMPACT -->
                 <div class="bg-[#0F172A] p-7 rounded-3xl shadow-xl text-white">
-                    <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-widest text-center mb-6">Business Impact</h3>
+                    <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-widest text-center mb-6">System Scope</h3>
                     <div class="grid grid-cols-2 gap-6">
                         <div class="text-center">
                             <div class="text-3xl font-extrabold text-blue-400 mb-1">1</div>
@@ -391,8 +410,8 @@
                             <div class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Operational Stations</div>
                         </div>
                         <div class="text-center">
-                            <div class="text-xl font-extrabold text-amber-400 mb-1 leading-tight">Shared Data</div>
-                            <div class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Across Service, Parts &amp; Billing</div>
+                            <div class="text-xl font-extrabold text-amber-400 mb-1 leading-tight">LINE O2O</div>
+                            <div class="text-[10px] text-slate-400 font-medium uppercase tracking-wide">Real-Time Tracking &amp; Bot</div>
                         </div>
                     </div>
                 </div>
@@ -406,23 +425,23 @@
                             <div>
                                 <div class="text-[10px] font-bold text-slate-500 uppercase">Phase 1 — Validation (MVP)</div>
                                 <div class="font-bold text-sm text-slate-800">AppSheet + Looker Studio</div>
-                                <div class="text-xs text-slate-500 font-light">Proof of concept & immediate operations tracking</div>
+                                <div class="text-xs text-slate-500 font-light">Proof of concept &amp; immediate operations tracking</div>
                             </div>
                         </div>
                         <div class="flex gap-4 items-start">
                             <div class="timeline-dot mt-1"></div>
                             <div>
                                 <div class="text-[10px] font-bold text-blue-600 uppercase">Phase 2 — Custom Enterprise (Current)</div>
-                                <div class="font-bold text-sm text-blue-900">Custom Web Application + PostgreSQL</div>
-                                <div class="text-xs text-slate-500 font-light">Scalable, multi-branch operational platform</div>
+                                <div class="font-bold text-sm text-blue-900">Custom Web Application + PostgreSQL + LINE API</div>
+                                <div class="text-xs text-slate-500 font-light">Scalable multi-branch platform, customer tracking &amp; automated bot</div>
                             </div>
                         </div>
                         <div class="flex gap-4 items-start">
                             <div class="timeline-dot border-slate-300 mt-1"></div>
                             <div>
                                 <div class="text-[10px] font-bold text-slate-400 uppercase">Phase 3 — Roadmap</div>
-                                <div class="font-bold text-sm text-slate-600">Legacy Integration & Optimization</div>
-                                <div class="text-xs text-slate-500 font-light">E-Claim XML Automation Pipeline</div>
+                                <div class="font-bold text-sm text-slate-600">Legacy Integration &amp; Optimization</div>
+                                <div class="text-xs text-slate-500 font-light">Express Accounting ETL &amp; E-Claim XML Automation Pipeline</div>
                             </div>
                         </div>
                     </div>
@@ -435,17 +454,28 @@
             <div class="text-center mb-8">
                 <span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-blue-200 mb-2 inline-block">Phase 2 Systems</span>
                 <h3 class="text-2xl font-bold mb-2">Enterprise Application UI</h3>
-<p class="text-sm text-slate-500 font-light">User-centric interface designed around real operational workflows.</p>
-                <div class="overflow-x-auto my-8 rounded-2xl border" tabindex="0" role="region" aria-label="ระบบสนับสนุนงาน RIZENIC"><table class="min-w-[520px] w-full text-left text-sm [&_th]:p-4 [&_td]:p-4 [&_tr]:border-b [&_thead]:bg-slate-100 [&_td]:text-slate-600"><thead><tr><th scope="col">ช่วงงาน</th><th scope="col">ระบบที่ออกแบบให้ทีมใช้</th></tr></thead><tbody>
-<tr><th scope="row">รับเรื่องและนัดหมาย</th><td>SA ใช้ใบงานบันทึกข้อมูลรถ เคลม นัดหมาย และกำหนดส่ง แยกวันนัดออกจากวันรับรถจริง เพื่อให้รายการงานและรายงานใช้วันที่ตรงกับเหตุการณ์</td></tr>
-<tr><th scope="row">จัดคิวและคุมกำลังซ่อม</th><td>ตรวจโควตาตามสาขาและวัน ครอบคลุมรับรถ กำหนดเสร็จตามจำนวนรถและชิ้นงานหลัก/รอง และส่งมอบ ใช้กฎเดียวกันเมื่อเพิ่มงานหรือย้ายวันจากช่องทางที่รองรับ</td></tr>
-<tr><th scope="row">ซ่อมและติดตามงาน</th><td>กระดานซ่อมแสดงคิวและความคืบหน้าตามสถานี ทีมติดตามใบงานค้างและกำหนดส่งได้จากข้อมูลใบงาน</td></tr>
-<tr><th scope="row">อะไหล่</th><td>ฝ่ายอะไหล่มีหน้าทำงานสำหรับตรวจรายการที่เกี่ยวกับใบงาน ติดตามสถานะการสั่งและวันคาดว่าอะไหล่จะถึง เพื่อใช้ประกอบการจัดคิวซ่อม</td></tr>
-<tr><th scope="row">ตรวจรถและส่งมอบ</th><td>ใช้ใบตรวจสอบก่อนส่งมอบและบันทึกวันส่งมอบ ลูกค้าดูสถานะที่เกี่ยวข้องกับการเข้ารับบริการผ่านหน้าติดตาม โดยระบบจำกัดข้อมูลที่แสดง</td></tr>
-<tr><th scope="row">บัญชีและวางบิล</th><td>ฝ่ายบัญชีมีหน้าติดตามงานและยอดตามวันที่ออกบิล ส่วนการแปลงข้อมูลเพื่อส่ง E-Claim XML อยู่ในแผนต่อยอดงานเชื่อมระบบ</td></tr>
-<tr><th scope="row">ผู้จัดการและผู้ดูแลระบบ</th><td>แดชบอร์ดแสดงภาพรวมรถเข้า งานระหว่างซ่อม ส่งมอบ และออกบิล มีรายงานย้อนหลังและหน้าตั้งค่าข้อมูลหลักสำหรับผู้ดูแล</td></tr>
-</tbody></table></div>
-                
+                <p class="text-sm text-slate-500 font-light">User-centric interface designed around real operational workflows. <span class="no-print text-blue-600">(คลิกที่ภาพเพื่อขยาย)</span></p>
+
+                <div class="overflow-x-auto my-8 rounded-2xl border" tabindex="0" role="region" aria-label="ระบบสนับสนุนงาน RIZENIC">
+                    <table class="min-w-[520px] w-full text-left text-sm [&_th]:p-4 [&_td]:p-4 [&_tr]:border-b [&_thead]:bg-slate-100 [&_td]:text-slate-600">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="w-48">ช่วงงาน</th>
+                                <th scope="col">ระบบที่ออกแบบให้ทีมใช้</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">รับเรื่องและนัดหมาย</th><td>SA ใช้ใบงานบันทึกข้อมูลรถ เคลม นัดหมาย และกำหนดส่ง แยกวันนัดออกจากวันรับรถจริง เพื่อให้รายการงานและรายงานใช้วันที่ตรงกับเหตุการณ์</td></tr>
+                            <tr><th scope="row">จัดคิวและคุมกำลังซ่อม</th><td>ตรวจโควตาตามสาขาและวัน ครอบคลุมรับรถ กำหนดเสร็จตามจำนวนรถและชิ้นงานหลัก/รอง และส่งมอบ ใช้กฎเดียวกันเมื่อเพิ่มงานหรือย้ายวันจากช่องทางที่รองรับ</td></tr>
+                            <tr><th scope="row">ซ่อมและติดตามงาน</th><td>กระดานซ่อมแสดงคิวและความคืบหน้าตามสถานี ทีมติดตามใบงานค้างและกำหนดส่งได้จากข้อมูลใบงานเดียวกัน</td></tr>
+                            <tr><th scope="row">อะไหล่</th><td>ฝ่ายอะไหล่มีหน้าทำงานสำหรับตรวจรายการที่เกี่ยวกับใบงาน ติดตามสถานะการสั่งและวันคาดว่าอะไหล่จะถึง เพื่อใช้ประกอบการจัดคิวซ่อม</td></tr>
+                            <tr><th scope="row">ตรวจรถและส่งมอบ</th><td>ใช้ใบตรวจสอบก่อนส่งมอบและบันทึกวันส่งมอบ ลูกค้าดูสถานะที่เกี่ยวข้องกับการเข้ารับบริการผ่านหน้าติดตาม โดยระบบจำกัดข้อมูลที่แสดง</td></tr>
+                            <tr><th scope="row">การสื่อสารลูกค้าและรายงาน LINE API</th><td>SA จับคู่บัญชี LINE ลูกค้าจากหน้าใบงานเพื่อส่งการ์ดแจ้งสถานะพร้อมลิงก์ติดตามงานแบบมีอายุ 24 ชม. และมีบอทสรุปยอดรายวันรวมถึงงานค้างแต่ละคอขวดส่งเข้ากลุ่ม LINE ผู้บริหารอัตโนมัติ</td></tr>
+                            <tr><th scope="row">บัญชีและวางบิล</th><td>ฝ่ายบัญชีมีหน้าติดตามงานและยอดตามวันที่ออกบิล ส่วนการแปลงข้อมูลเพื่อส่ง E-Claim XML อยู่ในแผนต่อยอดงานเชื่อมระบบ</td></tr>
+                            <tr><th scope="row">ผู้จัดการและผู้ดูแลระบบ</th><td>แดชบอร์ดแสดงภาพรวมรถเข้า งานระหว่างซ่อม ส่งมอบ และออกบิล มีรายงานย้อนหลังและหน้าตั้งค่าข้อมูลหลักสำหรับผู้ดูแล</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
@@ -454,7 +484,7 @@
                         <h4 class="font-bold text-sm">SA Operations Board</h4>
                         <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold uppercase">WORKFLOW</span>
                     </div>
-                    <img src="assets/portfolio/portfolio-image-02.jpg" alt="SA Operations Board" loading="lazy" class="w-full rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=SA+Dashboard'">
+                    <img src="assets/portfolio/portfolio-image-02.jpg" alt="SA Operations Board" loading="lazy" class="zoomable-img w-full rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=SA+Dashboard'">
                 </div>
 
                 <div class="soft-card bg-slate-50 p-4 rounded-3xl border border-slate-200">
@@ -462,85 +492,148 @@
                         <h4 class="font-bold text-sm">Repair Station Tracking</h4>
                         <span class="text-[10px] bg-orange-100 text-orange-700 px-2 py-0.5 rounded font-bold uppercase">TRACKING</span>
                     </div>
-                    <img src="assets/portfolio/portfolio-image-03.jpg" alt="Repair Station Tracking" loading="lazy" class="w-full rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=Repair+Tracking'">
+                    <img src="assets/portfolio/portfolio-image-03.jpg" alt="Repair Station Tracking" loading="lazy" class="zoomable-img w-full rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=Repair+Tracking'">
                 </div>
 
                 <div class="soft-card bg-slate-50 p-4 rounded-3xl border border-slate-200">
                     <div class="flex justify-between items-center mb-3 px-2">
-                        <h4 class="font-bold text-sm">Finance & Billing Center</h4>
+                        <h4 class="font-bold text-sm">Finance &amp; Billing Center</h4>
                         <span class="text-[10px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded font-bold uppercase">ACCOUNTING</span>
                     </div>
-                    <img src="assets/portfolio/portfolio-image-04.jpg" alt="Finance and Billing Center" loading="lazy" class="w-full rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=Finance'">
+                    <img src="assets/portfolio/portfolio-image-04.jpg" alt="Finance and Billing Center" loading="lazy" class="zoomable-img w-full rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=Finance'">
                 </div>
 
                 <div class="soft-card bg-slate-50 p-4 rounded-3xl border border-slate-200">
                     <div class="flex justify-between items-center mb-3 px-2">
-                        <h4 class="font-bold text-sm">Security & Admin Panel</h4>
+                        <h4 class="font-bold text-sm">Security &amp; Admin Panel</h4>
                         <span class="text-[10px] bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold uppercase">ADMIN</span>
                     </div>
-                    <img src="assets/portfolio/portfolio-image-05.jpg" alt="Security and Admin Panel" loading="lazy" class="w-full rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=Admin'">
+                    <img src="assets/portfolio/portfolio-image-05.jpg" alt="Security and Admin Panel" loading="lazy" class="zoomable-img w-full rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=Admin'">
                 </div>
+            </div>
+        </div>
+
+        <!-- LINE API AUTOMATION (CUSTOMER UPDATES & GROUP REPORT) -->
+        <div class="max-w-6xl mx-auto mb-16 rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-white to-slate-50 p-6 md:p-9 shadow-sm print-light-box">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3.5 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-800 mb-3">
+                    <i class="fa-brands fa-line text-sm text-emerald-600"></i> LINE Messaging API Integration
+                </span>
+                <h3 class="text-2xl md:text-3xl font-extrabold text-[#0F172A] mb-2">
+                    Automated Customer Updates &amp; LINE Group Reporting
+                </h3>
+                <p class="text-sm text-slate-600 font-light">
+                    เชื่อมต่อฐานข้อมูลใบงานเข้ากับ LINE Official Account และ Group Bot เพื่อยกระดับประสบการณ์ลูกค้าและส่งรายงานสรุปตรงถึงทีมบริหารแบบอัตโนมัติ
+                </p>
+            </div>
+
+            <!-- 2 Business Logic Cards -->
+            <div class="grid md:grid-cols-2 gap-5 mb-8">
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </span>
+                        <h4 class="font-bold text-sm text-[#0F172A]">1. ส่งอัปเดตสถานะหาลูกค้าด้วย LINE API</h4>
+                    </div>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed">
+                        ออกแบบแผงควบคุมบนหน้าใบงานให้ SA จับคู่บัญชี LINE ของลูกค้าเข้ากับทะเบียนรถ พร้อมสร้าง <strong>Token ลิงก์ติดตามงานที่มีอายุ 24 ชั่วโมง</strong> เพื่อปกป้องข้อมูลส่วนบุคคล และกดส่งการ์ด Flex Message ให้ลูกค้าเปิดดูความคืบหน้ารายสถานีซ่อมได้ด้วยตัวเอง
+                    </p>
+                </div>
+
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-chart-simple"></i><i class="fa-solid fa-bell"></i>
+                        </span>
+                        <h4 class="font-bold text-sm text-[#0F172A]">2. ส่งรายงานสรุปภาพรวมเข้ากลุ่ม LINE บริหาร</h4>
+                    </div>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed">
+                        พัฒนาบอทดึงตัวเลขจริงรายสาขาส่งสรุปเข้ากลุ่ม LINE แสดงทั้งยอดลูกค้าติดต่อประจำวัน/สะสม ยอดรถเข้าจอด–ซ่อมเสร็จ–ส่งมอบ รวมถึง <strong>จำนวนงานค้างในแต่ละคอขวด</strong> (รอเสนอประกัน รอประกันอนุมัติ สั่งอะไหล่ รอนัดหมาย) เพื่อให้ผู้จัดการแก้จุดติดขัดได้ทันท่วงที
+                    </p>
+                </div>
+            </div>
+
+            <!-- Desktop SA LINE Pairing Screenshot -->
+            <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm mb-6">
+                <div class="browser-header no-print">
+                    <span class="browser-dot dot-red"></span>
+                    <span class="browser-dot dot-yellow"></span>
+                    <span class="browser-dot dot-green"></span>
+                    <span class="text-[11px] text-slate-500 ml-2 font-mono">SA Portal • จับคู่บัญชี LINE ลูกค้า &amp; สร้างลิงก์ติดตามงาน (จำกัดอายุ 24 ชม.)</span>
+                </div>
+                <img src="assets/portfolio/rizenic-customer-status-update.png" class="zoomable-img block w-full h-auto bg-slate-50" loading="lazy" alt="หน้าจอ SA Portal สำหรับจับคู่ลูกค้า LINE และสร้างลิงก์ติดตามงานซ่อม 24 ชั่วโมง">
+                <figcaption class="px-4 py-3 border-t border-slate-100 flex flex-wrap justify-between items-center gap-2">
+                    <span class="text-xs sm:text-sm font-semibold text-slate-800">SA Action Panel — ตรวจชื่อ LINE คู่กับทะเบียนรถและชื่อลูกค้าก่อนกดส่งการ์ดสถานะ</span>
+                    <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded">24-Hr Secure Token</span>
+                </figcaption>
+            </figure>
+
+            <!-- 3 Mobile Views: Flex Card, Tracking Web, Group Summary -->
+            <div class="grid sm:grid-cols-3 gap-5">
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div class="p-3 bg-slate-50 flex items-center justify-center flex-1">
+                        <img src="assets/portfolio/rizenic-advisor-update.jpg" class="zoomable-img block max-h-80 w-auto object-contain rounded-xl" loading="lazy" alt="การ์ดแจ้งอัปเดตสถานะงานซ่อมส่งหาลูกค้าผ่าน LINE Official Account">
+                    </div>
+                    <figcaption class="px-4 py-3 border-t border-slate-100">
+                        <strong class="block text-xs sm:text-sm text-slate-800">LINE Flex Message แจ้งลูกค้า</strong>
+                        <span class="text-xs text-slate-500 font-light">การ์ดสรุปสถานะรถพร้อมปุ่มกดดูรายละเอียดและโทรหาศูนย์บริการ</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div class="p-3 bg-slate-50 flex items-center justify-center flex-1">
+                        <img src="assets/portfolio/rizenic-customer-tracking.jpg" class="zoomable-img block max-h-80 w-auto object-contain rounded-xl" loading="lazy" alt="หน้าเว็บเช็กสถานะงานซ่อมรายสถานีสำหรับลูกค้า">
+                    </div>
+                    <figcaption class="px-4 py-3 border-t border-slate-100">
+                        <strong class="block text-xs sm:text-sm text-slate-800">Customer Repair Tracking</strong>
+                        <span class="text-xs text-slate-500 font-light">หน้าติดตามความคืบหน้ารายสถานีซ่อมที่เปิดเผยเฉพาะข้อมูลฝั่งลูกค้า</span>
+                    </figcaption>
+                </figure>
+
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm flex flex-col justify-between">
+                    <div class="p-3 bg-slate-50 flex items-center justify-center flex-1">
+                        <img src="assets/portfolio/rizenic-executive-line-report.png" class="zoomable-img block max-h-80 w-auto object-contain rounded-xl" loading="lazy" alt="รายงานสรุปยอดรายวันและสถานะงานค้างในกลุ่ม LINE">
+                    </div>
+                    <figcaption class="px-4 py-3 border-t border-slate-100">
+                        <strong class="block text-xs sm:text-sm text-slate-800">Automated LINE Group Report</strong>
+                        <span class="text-xs text-slate-500 font-light">บอทส่งรายงานสรุปยอดรถประจำวันและจำนวนงานค้างรายขั้นตอนเข้ากลุ่มไลน์</span>
+                    </figcaption>
+                </figure>
             </div>
         </div>
 
         <!-- BI Dashboards -->
         <div class="max-w-6xl mx-auto mb-16">
             <div class="text-center mb-8">
-                <h3 class="text-2xl font-bold mb-2">Data & Business Intelligence</h3>
+                <h3 class="text-2xl font-bold mb-2">Data &amp; Business Intelligence</h3>
                 <p class="text-sm text-slate-500 font-light">Operational dashboards for workload, lead time and executive visibility.</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
                 <div class="bg-[#0F172A] p-2 rounded-3xl shadow-xl">
-                    <img src="assets/portfolio/portfolio-image-06.jpg" alt="Management Dashboard 1" loading="lazy" class="w-full rounded-2xl" onerror="this.src='https://placehold.co/800x500/1E293B/FFFFFF?text=Dashboard+1'">
+                    <img src="assets/portfolio/portfolio-image-06.jpg" alt="Management Dashboard 1" loading="lazy" class="zoomable-img w-full rounded-2xl" onerror="this.src='https://placehold.co/800x500/1E293B/FFFFFF?text=Dashboard+1'">
                 </div>
 
                 <div class="bg-[#0F172A] p-2 rounded-3xl shadow-xl">
-                    <img src="assets/portfolio/portfolio-image-07.jpg" alt="Management Dashboard 2" loading="lazy" class="w-full rounded-2xl" onerror="this.src='https://placehold.co/800x500/1E293B/FFFFFF?text=Dashboard+2'">
+                    <img src="assets/portfolio/portfolio-image-07.jpg" alt="Management Dashboard 2" loading="lazy" class="zoomable-img w-full rounded-2xl" onerror="this.src='https://placehold.co/800x500/1E293B/FFFFFF?text=Dashboard+2'">
                 </div>
             </div>
         </div>
 
-                <div class="max-w-6xl mx-auto mb-16 rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50 via-white to-slate-50 p-5 md:p-8 shadow-sm">
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6">
-                <div>
-                    <span class="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-emerald-800"><i class="fa-solid fa-comments"></i> LINE API AUTOMATION</span>
-                    <h3 class="text-xl md:text-2xl font-extrabold text-slate-900 mt-3 mb-2">LINE Customer Updates & Executive Reporting</h3>
-                    <p class="text-sm text-slate-600 max-w-3xl">Customer repair status updates and automated management reports delivered directly through LINE API.</p>
-                </div>
-            </div>
-            <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                    <img src="assets/portfolio/rizenic-customer-status-update.png" class="block w-full h-72 object-contain bg-slate-50" loading="lazy" alt="RIZENIC customer status update system">
-                    <figcaption class="px-4 py-3 text-sm font-semibold text-slate-700">Customer status updates via LINE</figcaption>
-                </figure>
-                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                    <img src="assets/portfolio/rizenic-advisor-update.jpg" class="block w-full h-72 object-contain bg-slate-50" loading="lazy" alt="RIZENIC advisor sends customer repair updates">
-                    <figcaption class="px-4 py-3 text-sm font-semibold text-slate-700">Advisor sends repair updates to customers</figcaption>
-                </figure>
-                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                    <img src="assets/portfolio/rizenic-executive-line-report.png" class="block w-full h-72 object-contain bg-slate-50" loading="lazy" alt="RIZENIC executive report delivered in LINE">
-                    <figcaption class="px-4 py-3 text-sm font-semibold text-slate-700">Automated management reports in LINE</figcaption>
-                </figure>
-                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-                    <img src="assets/portfolio/rizenic-customer-tracking.jpg" class="block w-full h-72 object-contain bg-slate-50" loading="lazy" alt="RIZENIC customer repair status tracking page">
-                    <figcaption class="px-4 py-3 text-sm font-semibold text-slate-700">Customer repair status tracking page</figcaption>
-                </figure>
-            </div>
-        </div>
-<!-- Legacy Integration (In Development) -->
+        <!-- Legacy Integration (In Development) -->
         <div class="max-w-5xl mx-auto pt-10 border-t border-slate-200 mb-16">
             <div class="text-center mb-8">
                 <span class="inline-block bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-3 border border-amber-200">
                     <i class="fa-solid fa-person-digging mr-1"></i> Currently in Development
                 </span>
-                <h3 class="text-2xl font-bold mb-3">Legacy System Integration & Automation</h3>
+                <h3 class="text-2xl font-bold mb-3">Legacy System Integration &amp; Automation</h3>
                 <p class="text-sm text-slate-600 font-light leading-relaxed max-w-3xl mx-auto">
                     วิเคราะห์ข้อจำกัดของระบบบัญชีเดิม (Express) ที่เป็นระบบปิดและไม่รองรับ API จึงออกแบบ Data Pipeline สำหรับ Extract ➔ Transform ➔ Load เพื่อเตรียมข้อมูลเข้าสู่ E-Claim ในรูปแบบ XML อัตโนมัติ
                 </p>
             </div>
 
-            <div class="bg-slate-900 rounded-3xl p-7 md:p-10 shadow-2xl">
+            <div class="bg-[#0F172A] rounded-3xl p-7 md:p-10 shadow-2xl">
                 <div class="grid md:grid-cols-3 gap-6 items-center text-center">
                     <div>
                         <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl">
@@ -574,23 +667,23 @@
         <div class="max-w-6xl mx-auto pt-10 border-t border-slate-200">
             <div class="text-center mb-8">
                 <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-slate-200 mb-2 inline-block">Phase 1 Validation</span>
-                <h3 class="text-2xl font-bold mb-2">Low-Code MVP & Executive BI</h3>
-                <p class="text-sm text-slate-500 font-light max-w-2xl mx-auto">เริ่มต้น Digital Transformation ด้วย MVP เพื่อ validate process ก่อนพัฒนาเป็น Custom Enterprise Application</p>
+                <h3 class="text-2xl font-bold mb-2">Low-Code MVP &amp; Executive BI</h3>
+                <p class="text-sm text-slate-500 font-light max-w-2xl mx-auto">เริ่มต้น Digital Transformation ด้วย MVP เพื่อพิสูจน์กระบวนการทำงานจริง ก่อนขยายสเกลสู่ Custom Enterprise Application</p>
             </div>
 
             <div class="grid lg:grid-cols-2 gap-6">
                 <div class="soft-card bg-white p-6 rounded-3xl border border-slate-200">
                     <h4 class="font-bold mb-1 text-sm">Operations via AppSheet</h4>
                     <p class="text-xs text-slate-500 mb-4">Mobile workflow สำหรับบันทึกข้อมูลหน้างานและจัดเก็บเข้า Data Lake</p>
-                    <img src="assets/portfolio/portfolio-image-08.jpg" alt="RIZENIC AppSheet MVP" loading="lazy" class="w-full h-auto rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=AppSheet+MVP'">
+                    <img src="assets/portfolio/portfolio-image-08.jpg" alt="RIZENIC AppSheet MVP" loading="lazy" class="zoomable-img w-full h-auto rounded-2xl border border-slate-200" onerror="this.src='https://placehold.co/800x500/F1F5F9/0F172A?text=AppSheet+MVP'">
                 </div>
 
                 <div class="soft-card bg-white p-6 rounded-3xl border border-slate-200">
                     <h4 class="font-bold mb-1 text-sm">BI Analytics — Looker Studio</h4>
                     <p class="text-xs text-slate-500 mb-4">วิเคราะห์ Lead Time และ Workload ของช่างแบบ Real-time สำหรับผู้บริหาร</p>
                     <div class="space-y-2">
-                        <img src="assets/portfolio/portfolio-image-09.png" alt="RIZENIC Looker Studio Dashboard" loading="lazy" class="w-full rounded-xl border border-slate-200" onerror="this.src='https://placehold.co/800x400/F1F5F9/0F172A?text=Looker+Studio'">
-                        <img src="assets/portfolio/portfolio-image-10.png" alt="RIZENIC Looker Studio Dashboard 2" loading="lazy" class="w-full rounded-xl border border-slate-200" onerror="this.src='https://placehold.co/800x400/F1F5F9/0F172A?text=Looker+Studio+2'">
+                        <img src="assets/portfolio/portfolio-image-09.png" alt="RIZENIC Looker Studio Dashboard" loading="lazy" class="zoomable-img w-full rounded-xl border border-slate-200" onerror="this.src='https://placehold.co/800x400/F1F5F9/0F172A?text=Looker+Studio'">
+                        <img src="assets/portfolio/portfolio-image-10.png" alt="RIZENIC Looker Studio Dashboard 2" loading="lazy" class="zoomable-img w-full rounded-xl border border-slate-200" onerror="this.src='https://placehold.co/800x400/F1F5F9/0F172A?text=Looker+Studio+2'">
                     </div>
                 </div>
             </div>
@@ -600,143 +693,181 @@
 </section>
 
 
-        
 <!-- ========================================================= -->
 <!-- 02 TERN TMS -->
 <!-- ========================================================= -->
-<section id="tms" class="bg-white py-20 border-b border-slate-200">
-<div class="max-w-6xl mx-auto px-5 md:px-8">
-<header class="mb-10">
-<p class="text-sm font-bold tracking-widest text-sky-700 mb-3">TERN LOGISTICS TMS</p>
-<h2 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4">จาก Excel รายวัน<br>สู่ระบบขนส่งตั้งแต่บุ๊กกิ้งถึงวางบิล</h2>
-<p class="text-lg text-slate-600 max-w-3xl">ผมออกแบบให้ฝ่ายรับงาน ฝ่ายจัดรถ และฝ่ายวางบิลใช้ Booking เดียวกันอ้างอิง ตั้งแต่แผนจำนวนตู้จนถึงเที่ยวที่นำไปออกเอกสาร</p>
-</header>
 
-<div class="mb-12"><h3 class="text-2xl font-extrabold mb-4">ก่อนใช้ TMS</h3><div class="grid md:grid-cols-3 gap-4"><figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพไฟล์ Excel แยกตามวัน">
-<img src="assets/portfolio/portfolio-image-11.png" class="block w-full h-auto" loading="lazy" alt="ไฟล์ Excel แยกตามวัน">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">ไฟล์ Excel แยกตามวัน</strong><span class="text-sm text-slate-600">ทีมเปิดไฟล์ตามวันที่เดินรถเพื่อค้นหางานต้นทาง</span></figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพตารางเดินรถเดิม">
-<img src="assets/portfolio/portfolio-image-12.png" class="block w-full h-auto" loading="lazy" alt="ตารางเดินรถเดิม">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">ตารางเดินรถเดิม</strong><span class="text-sm text-slate-600">ข้อมูลบุ๊กกิ้ง เบอร์ตู้ รถ และค่าขนส่งอยู่ในชีตเดินรถ</span></figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพเอกสารประกอบวางบิลใน Excel">
-<img src="assets/portfolio/portfolio-image-13.png" class="block w-full h-auto" loading="lazy" alt="เอกสารประกอบวางบิลใน Excel">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">เอกสารประกอบวางบิลใน Excel</strong><span class="text-sm text-slate-600">ใช้ไฟล์อีกชุดสรุปเที่ยวและรายการค่าใช้จ่ายประกอบใบแจ้งหนี้</span></figcaption>
-</figure></div></div>
-<figure class="mb-10 overflow-hidden rounded-2xl border bg-slate-50">
-<img class="w-full" loading="lazy" src="assets/portfolio/portfolio-image-14.png" alt="หน้าเมนู TERN TMS สำหรับสร้างบุ๊กกิ้ง จัดรถ มอนิเตอร์ และวางบิล">
-<figcaption class="px-5 py-3 border-t text-sm text-slate-600">หน้าเมนูระบบ TERN TMS</figcaption>
-</figure>
+<section id="tms" class="bg-slate-50 py-20 border-b border-slate-200 relative overflow-hidden">
+    <div class="project-number no-print">02</div>
+    <div class="max-w-6xl mx-auto px-5 md:px-8 relative z-10">
 
+        <header class="max-w-4xl mx-auto text-center mb-12">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-emerald-200">
+                    <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Implemented / End-to-End Workflow
+                </span>
+            </div>
+            <div class="text-xs font-bold text-sky-700 tracking-[.2em] uppercase mb-2">02 — LOGISTICS &amp; BILLING PLATFORM</div>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-[#0F172A] leading-tight mb-4">
+                TERN Logistics TMS
+            </h2>
+            <p class="text-base md:text-lg text-slate-600 font-light max-w-3xl mx-auto">
+                เปลี่ยนการทำงานจากไฟล์ Excel แยกรายวัน สู่ระบบบริหารงานขนส่งตู้คอนเทนเนอร์ที่เชื่อมโยงฝ่ายรับงาน ฝ่ายจัดรถ และฝ่ายบัญชีวางบิลด้วยรหัส Booking เดียวกันตั้งแต่ต้นจนจบ
+            </p>
+        </header>
+
+        <!-- Role Banner -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-7 md:p-8 max-w-5xl mx-auto mb-14 shadow-sm">
+            <div class="flex items-center gap-2 mb-5 border-b border-slate-200 pb-3">
+                <i class="fa-solid fa-truck-fast text-sky-600"></i>
+                <h3 class="text-xs font-bold uppercase tracking-widest text-[#0F172A]">My Role &amp; System Scope</h3>
+            </div>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider mb-1 text-slate-800">Process &amp; Pain Point Analysis</h4>
+                    <p class="text-xs text-slate-600 font-light">วิเคราะห์ปัญหาไฟล์เดินรถแยกตามวันและการทำใบสรุปวางบิลซ้ำซ้อนใน Excel</p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider mb-1 text-slate-800">Data &amp; Trip Modeling</h4>
+                    <p class="text-xs text-slate-600 font-light">ผูกโครงสร้าง 1 Booking ต่อหลายเที่ยววิ่ง (Orders) แยกช่วงรับตู้–ส่ง–คืนตู้ และค่าใช้จ่ายรายเที่ยว</p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider mb-1 text-slate-800">Billing &amp; Document Output</h4>
+                    <p class="text-xs text-slate-600 font-light">ระบบตรวจยอดพร้อมวางบิล สถานะเอกสาร IV/AR และพิมพ์ใบปะหน้าค่าขนส่งอัตโนมัติ</p>
+                </div>
+            </div>
+        </div>
+
+                <div class="case-summary" aria-label="TERN TMS problem, solution, and operational change">
+            <article class="case-summary__card case-summary__problem">
+                <span class="case-summary__label">Before · Problem</span>
+                <h3>Work was split across spreadsheets</h3>
+                <p>Booking, trip planning, truck assignment, status updates, and billing relied on separate Excel files and repeated manual updates.</p>
+            </article>
+            <article class="case-summary__card case-summary__solution">
+                <span class="case-summary__label">System response · Solution</span>
+                <h3>One connected booking-to-billing workflow</h3>
+                <p>TERN TMS links bookings to orders, truck and driver assignments, trip status, and billing documents using shared records.</p>
+            </article>
+            <article class="case-summary__card case-summary__outcome">
+                <span class="case-summary__label">After · Operational change</span>
+                <h3>Shared progress and traceable records</h3>
+                <p>Operations and accounting can follow the same booking through dispatch and billing without reconciling separate versions of the data.</p>
+            </article>
+        </div>
 <div class="mb-12">
-<h3 class="text-2xl font-extrabold mb-2">หน้าจอจริงของ TERN TMS</h3>
-<p class="text-sm text-slate-600 mb-5 no-print">กดที่ภาพเพื่อขยายดูรายละเอียด</p>
-<div class="grid lg:grid-cols-2 gap-5 items-start"><figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพสร้างบุ๊กกิ้ง">
-<img src="assets/portfolio/portfolio-image-15.png" class="block w-full h-auto" loading="lazy" alt="สร้างบุ๊กกิ้ง">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">สร้างบุ๊กกิ้ง</strong><span class="text-sm text-slate-600">ระบุข้อมูลลูกค้า ประเภทงาน แผนตู้ และกำหนดเวลารับ–ส่ง–คืน</span></figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพรายการบุ๊กกิ้ง">
-<img src="assets/portfolio/portfolio-image-16.png" class="block w-full h-auto" loading="lazy" alt="รายการบุ๊กกิ้ง">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">รายการบุ๊กกิ้ง</strong><span class="text-sm text-slate-600">ค้นหาและกรองงานตามวันที่ ลูกค้า หรือเลข Booking ก่อนเข้าไปจัดรถ</span></figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพตารางจัดรถ">
-<img src="assets/portfolio/portfolio-image-17.png" class="block w-full h-auto" loading="lazy" alt="ตารางจัดรถ">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">ตารางจัดรถ</strong><span class="text-sm text-slate-600">ดูเที่ยวและเบอร์ตู้ พร้อมติดตามข้อมูลรับตู้ จุดแวะ ส่ง และคืนตู้</span></figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพจัดรถและบันทึกเวลาจริง">
-<img src="assets/portfolio/portfolio-image-18.png" class="block w-full h-auto" loading="lazy" alt="จัดรถและบันทึกเวลาจริง">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">จัดรถและบันทึกเวลาจริง</strong><span class="text-sm text-slate-600">กำหนดรถและคนขับแยกตามช่วงรับตู้ ส่ง และคืนตู้</span></figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพรายได้และค่าใช้จ่ายรายเที่ยว">
-<img src="assets/portfolio/portfolio-image-19.png" class="block w-full h-auto" loading="lazy" alt="รายได้และค่าใช้จ่ายรายเที่ยว">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">รายได้และค่าใช้จ่ายรายเที่ยว</strong><span class="text-sm text-slate-600">บันทึกรายได้เพิ่ม เช่น ค่าเสียเวลารอและค่า X-ray ในเที่ยวที่เกี่ยวข้อง</span></figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพเตรียมวางบิล">
-<img src="assets/portfolio/portfolio-image-20.png" class="block w-full h-auto" loading="lazy" alt="เตรียมวางบิล">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">เตรียมวางบิล</strong><span class="text-sm text-slate-600">เลือกเที่ยว ตรวจยอดค่าขนส่งและค่าใช้จ่าย พร้อมดูสถานะเอกสาร IV/AR</span></figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
-<button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพพิมพ์เอกสารประกอบค่าขนส่ง">
-<img src="assets/portfolio/portfolio-image-21.png" class="block w-full h-auto" loading="lazy" alt="พิมพ์เอกสารประกอบค่าขนส่ง">
-</button>
-<figcaption class="px-4 py-3"><strong class="block text-slate-900">พิมพ์เอกสารประกอบค่าขนส่ง</strong><span class="text-sm text-slate-600">ตรวจใบปะหน้าแบบ A4 แนวนอนและเลือกคอลัมน์ก่อนพิมพ์</span></figcaption>
-</figure></div>
-<dialog id="tern-image-viewer" class="w-[96vw] max-w-[96vw] max-h-[94vh] rounded-2xl border border-slate-200 p-0 backdrop:bg-slate-950/80 no-print" aria-label="ภาพหน้าจอ TERN แบบขยาย">
-<form method="dialog" class="sticky top-0 flex justify-end bg-white border-b px-4 py-2">
-<button autofocus class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">ปิดภาพ</button>
-</form>
-<img alt="" class="block w-full h-auto">
-</dialog>
-<style>@media print { #tms button.tern-zoom { display: block !important; } }</style>
-<script>
-(() => {
-    const viewer = document.getElementById('tern-image-viewer');
-    const enlarged = viewer.querySelector('img');
-    document.querySelectorAll('#tms .tern-zoom').forEach((trigger) => {
-        trigger.addEventListener('click', () => {
-            const original = trigger.querySelector('img');
-            enlarged.src = original.currentSrc || original.src;
-            enlarged.alt = original.alt;
-            viewer.showModal();
-        });
-    });
-    viewer.addEventListener('close', () => enlarged.removeAttribute('src'));
-})();
-</script>
-</div>
-<h3 class="text-2xl font-extrabold mb-2">ตาม Booking เดียวจากรับงานถึงวางบิล</h3>
-<p class="text-sm text-slate-600 mb-5">ตัวอย่างจำลอง DEMO-024 วางแผนตู้ 40HC จำนวน 2 ตู้</p>
-<ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-<li class="rounded-2xl border bg-slate-50 p-5">
-<h4 class="font-extrabold text-sky-800 mb-3">รับบุ๊กกิ้ง</h4>
-<p class="text-sm text-slate-600 mb-4">บันทึกลูกค้า เส้นทาง และแผนตู้ที่หัว Booking แล้วสร้าง Order รายเที่ยว</p>
-<div class="rounded-xl bg-white border p-3 text-xs"><strong>DEMO-024</strong><div class="mt-2">40HC × 2 ตู้</div><div class="mt-2 text-slate-600">เที่ยว 024-01 และ 024-02</div></div>
-</li>
-<li class="rounded-2xl border bg-slate-50 p-5">
-<h4 class="font-extrabold text-sky-800 mb-3">จัดรถและลงตู้</h4>
-<p class="text-sm text-slate-600 mb-4">ระบุรถ คนขับ เบอร์ตู้ และเวลารับ–ส่ง–คืนจริงในเที่ยวงาน</p>
-<div class="rounded-xl bg-white border p-3 text-xs"><strong>เที่ยว 024-01 · รถตัวอย่าง 01</strong><div class="mt-2">ตู้ DEMO-001</div><div class="mt-2 text-slate-600">รับ 08:15 · ส่ง 10:40 · คืน 14:20</div></div>
-</li>
-<li class="rounded-2xl border bg-slate-50 p-5">
-<h4 class="font-extrabold text-sky-800 mb-3">ติดตามสถานะ</h4>
-<p class="text-sm text-slate-600 mb-4">ทีมเห็นว่าเที่ยวไหนจบงาน เที่ยวไหนยังรอจัดรถภายใต้ Booking เดียวกัน</p>
-<div class="rounded-xl bg-white border p-3 text-xs"><div><strong>024-01</strong> <span class="text-emerald-700">พร้อมวางบิล</span></div><div class="mt-2"><strong>024-02</strong> <span class="text-slate-600">รอจัดรถ</span></div></div>
-</li>
-<li class="rounded-2xl border bg-slate-50 p-5">
-<h4 class="font-extrabold text-sky-800 mb-3">ตรวจยอดและวางบิล</h4>
-<p class="text-sm text-slate-600 mb-4">ตรวจค่าขนส่ง รายได้เพิ่ม และค่าใช้จ่าย แล้วเลือกเที่ยวเข้าเอกสาร IV/AR ตามรอบ</p>
-<div class="rounded-xl bg-white border p-3 text-xs"><strong>รอบวางบิล 1 · เที่ยว 024-01</strong><div class="mt-2">ค่าขนส่งตัวอย่าง ฿6,500</div><div class="mt-2 text-slate-600">ออกเอกสารและพิมพ์ใบปะหน้า</div></div>
-</li>
-</ol>
+            <h3 class="text-2xl font-extrabold mb-4">สภาพปัญหาเดิมก่อนใช้ TMS (As-Is Process)</h3>
+            <div class="grid md:grid-cols-3 gap-4">
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพไฟล์ Excel แยกตามวัน">
+                        <img src="assets/portfolio/portfolio-image-11.png" class="block w-full h-auto" loading="lazy" alt="ไฟล์ Excel แยกตามวัน">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">ไฟล์ Excel แยกตามวัน</strong><span class="text-sm text-slate-600">ทีมเปิดไฟล์ตามวันที่เดินรถเพื่อค้นหางานต้นทาง ทำให้ตามสถานะข้ามวันได้ยาก</span></figcaption>
+                </figure>
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพตารางเดินรถเดิม">
+                        <img src="assets/portfolio/portfolio-image-12.png" class="block w-full h-auto" loading="lazy" alt="ตารางเดินรถเดิม">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">ตารางเดินรถเดิม</strong><span class="text-sm text-slate-600">ข้อมูลบุ๊กกิ้ง เบอร์ตู้ รถ และค่าขนส่งอัดรวมอยู่ในชีตเดินรถเดียว</span></figcaption>
+                </figure>
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพเอกสารประกอบวางบิลใน Excel">
+                        <img src="assets/portfolio/portfolio-image-13.png" class="block w-full h-auto" loading="lazy" alt="เอกสารประกอบวางบิลใน Excel">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">เอกสารประกอบวางบิลใน Excel</strong><span class="text-sm text-slate-600">ต้องคัดลอกข้อมูลไปทำไฟล์อีกชุดเพื่อสรุปเที่ยวและรายการค่าใช้จ่ายประกอบใบแจ้งหนี้</span></figcaption>
+                </figure>
+            </div>
+        </div>
 
+        <figure class="mb-12 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <img class="zoomable-img w-full" loading="lazy" src="assets/portfolio/portfolio-image-14.png" alt="หน้าเมนู TERN TMS สำหรับสร้างบุ๊กกิ้ง จัดรถ มอนิเตอร์ และวางบิล">
+            <figcaption class="px-5 py-3 border-t text-sm text-slate-600 font-medium">หน้าเมนูหลักของระบบ TERN TMS เชื่อมโฟลว์ตั้งแต่บุ๊กกิ้ง จัดรถ มอนิเตอร์ จนถึงวางบิล</figcaption>
+        </figure>
 
-</div>
+        <div class="mb-12">
+            <h3 class="text-2xl font-extrabold mb-2">หน้าจอทำงานจริงของ TERN TMS (To-Be System)</h3>
+            <p class="text-sm text-slate-600 mb-5 no-print">กดที่ภาพเพื่อขยายดูรายละเอียด</p>
+            <div class="grid lg:grid-cols-2 gap-5 items-start">
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพสร้างบุ๊กกิ้ง">
+                        <img src="assets/portfolio/portfolio-image-15.png" class="block w-full h-auto" loading="lazy" alt="สร้างบุ๊กกิ้ง">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">สร้างบุ๊กกิ้ง</strong><span class="text-sm text-slate-600">ระบุข้อมูลลูกค้า ประเภทงาน แผนจำนวนตู้ และกำหนดเวลารับ–ส่ง–คืน</span></figcaption>
+                </figure>
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพรายการบุ๊กกิ้ง">
+                        <img src="assets/portfolio/portfolio-image-16.png" class="block w-full h-auto" loading="lazy" alt="รายการบุ๊กกิ้ง">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">รายการบุ๊กกิ้ง</strong><span class="text-sm text-slate-600">ค้นหาและกรองงานตามวันที่ ลูกค้า หรือเลข Booking ก่อนเข้าไปจัดรถ</span></figcaption>
+                </figure>
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพตารางจัดรถ">
+                        <img src="assets/portfolio/portfolio-image-17.png" class="block w-full h-auto" loading="lazy" alt="ตารางจัดรถ">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">ตารางจัดรถ</strong><span class="text-sm text-slate-600">ดูเที่ยวและเบอร์ตู้ พร้อมติดตามข้อมูลรับตู้ จุดแวะ ส่ง และคืนตู้ในมุมมองเดียว</span></figcaption>
+                </figure>
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพจัดรถและบันทึกเวลาจริง">
+                        <img src="assets/portfolio/portfolio-image-18.png" class="block w-full h-auto" loading="lazy" alt="จัดรถและบันทึกเวลาจริง">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">จัดรถและบันทึกเวลาจริง</strong><span class="text-sm text-slate-600">กำหนดรถและคนขับแยกตามช่วงรับตู้ ส่ง และคืนตู้ รองรับกรณีเปลี่ยนหัวลาก</span></figcaption>
+                </figure>
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพรายได้และค่าใช้จ่ายรายเที่ยว">
+                        <img src="assets/portfolio/portfolio-image-19.png" class="block w-full h-auto" loading="lazy" alt="รายได้และค่าใช้จ่ายรายเที่ยว">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">รายได้และค่าใช้จ่ายรายเที่ยว</strong><span class="text-sm text-slate-600">บันทึกรายได้เพิ่ม เช่น ค่าเสียเวลารอและค่า X-ray ผูกตรงกับเที่ยวที่เกี่ยวข้อง</span></figcaption>
+                </figure>
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพเตรียมวางบิล">
+                        <img src="assets/portfolio/portfolio-image-20.png" class="block w-full h-auto" loading="lazy" alt="เตรียมวางบิล">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">เตรียมวางบิล</strong><span class="text-sm text-slate-600">เลือกเที่ยวที่จบงาน ตรวจยอดค่าขนส่งและค่าใช้จ่าย พร้อมดูสถานะเอกสาร IV/AR</span></figcaption>
+                </figure>
+                <figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm print:break-inside-avoid lg:col-span-2">
+                    <button type="button" class="tern-zoom block w-full bg-slate-100 text-left cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-700" aria-label="ขยายภาพพิมพ์เอกสารประกอบค่าขนส่ง">
+                        <img src="assets/portfolio/portfolio-image-21.png" class="block w-full h-auto" loading="lazy" alt="พิมพ์เอกสารประกอบค่าขนส่ง">
+                    </button>
+                    <figcaption class="px-4 py-3"><strong class="block text-slate-900">พิมพ์เอกสารประกอบค่าขนส่ง</strong><span class="text-sm text-slate-600">สร้างใบปะหน้าสรุปรายการค่าขนส่งแบบ A4 แนวนอนและเลือกคอลัมน์ก่อนพิมพ์แนบใบแจ้งหนี้ได้ทันที</span></figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <h3 class="text-2xl font-extrabold mb-2">Data Flow: ตาม Booking เดียวจากรับงานถึงวางบิล</h3>
+        <p class="text-sm text-slate-600 mb-5">ตัวอย่างจำลองรหัสงาน DEMO-024 วางแผนตู้ 40HC จำนวน 2 ตู้</p>
+        <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <li class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h4 class="font-extrabold text-sky-800 mb-3">01 • รับบุ๊กกิ้ง</h4>
+                <p class="text-sm text-slate-600 mb-4">บันทึกลูกค้า เส้นทาง และแผนตู้ที่หัว Booking แล้วแตก Order รายเที่ยวอัตโนมัติ</p>
+                <div class="rounded-xl bg-slate-50 border p-3 text-xs"><strong>DEMO-024</strong><div class="mt-2">40HC × 2 ตู้</div><div class="mt-2 text-slate-600">เที่ยว 024-01 และ 024-02</div></div>
+            </li>
+            <li class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h4 class="font-extrabold text-sky-800 mb-3">02 • จัดรถและลงตู้</h4>
+                <p class="text-sm text-slate-600 mb-4">ระบุรถ คนขับ เบอร์ตู้ และเวลารับ–ส่ง–คืนจริงในแต่ละเที่ยวงาน</p>
+                <div class="rounded-xl bg-slate-50 border p-3 text-xs"><strong>เที่ยว 024-01 · รถตัวอย่าง 01</strong><div class="mt-2">ตู้ DEMO-001</div><div class="mt-2 text-slate-600">รับ 08:15 · ส่ง 10:40 · คืน 14:20</div></div>
+            </li>
+            <li class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h4 class="font-extrabold text-sky-800 mb-3">03 • ติดตามสถานะ</h4>
+                <p class="text-sm text-slate-600 mb-4">เห็นชัดเจนว่าเที่ยวไหนจบงานพร้อมวางบิล เที่ยวไหนยังรอจัดรถภายใต้ Booking เดียวกัน</p>
+                <div class="rounded-xl bg-slate-50 border p-3 text-xs"><div><strong>024-01</strong> <span class="text-emerald-700 font-semibold">พร้อมวางบิล</span></div><div class="mt-2"><strong>024-02</strong> <span class="text-slate-600">รอจัดรถ</span></div></div>
+            </li>
+            <li class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h4 class="font-extrabold text-sky-800 mb-3">04 • ตรวจยอดและวางบิล</h4>
+                <p class="text-sm text-slate-600 mb-4">ตรวจค่าขนส่ง รายได้เพิ่ม และค่าใช้จ่าย แล้วเลือกเที่ยวเข้าเอกสาร IV/AR ตามรอบ</p>
+                <div class="rounded-xl bg-slate-50 border p-3 text-xs"><strong>รอบวางบิล 1 · เที่ยว 024-01</strong><div class="mt-2">ค่าขนส่งตัวอย่าง ฿6,500</div><div class="mt-2 text-slate-600">ออกเอกสารและพิมพ์ใบปะหน้า</div></div>
+            </li>
+        </ol>
+
+    </div>
 </section>
+
 
 <!-- ========================================================= -->
 <!-- 03 XPEL -->
 <!-- ========================================================= -->
-<section id="xpel" class="bg-slate-50 border-b border-slate-200 py-20 relative overflow-hidden">
-    <div class="project-number no-print">02</div>
+
+<section id="xpel" class="bg-white border-b border-slate-200 py-20 relative overflow-hidden">
+    <div class="project-number no-print">03</div>
     <div class="max-w-7xl mx-auto px-5 lg:px-6 relative z-10">
 
         <div class="max-w-4xl mx-auto text-center mb-10">
@@ -745,13 +876,13 @@
                     <i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i> Implemented / Live System
                 </span>
             </div>
-            <div class="text-xs font-bold text-slate-400 tracking-[.2em] uppercase mb-2">02 — END-TO-END BUSINESS PLATFORM</div>
-            <h2 class="text-3xl md:text-5xl font-extrabold mb-4">XPEL Service & Operations Platform</h2>
-            <p class="text-slate-500 font-light max-w-2xl mx-auto">Centralized operational platform connecting Sales, Order, Installation, Inventory, Warranty and After-Sales.</p>
+            <div class="text-xs font-bold text-blue-600 tracking-[.2em] uppercase mb-2">03 — END-TO-END BUSINESS PLATFORM</div>
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-4">XPEL Service &amp; Operations Platform</h2>
+            <p class="text-slate-500 font-light max-w-2xl mx-auto">Centralized operational platform connecting Sales, Order, Installation, Inventory, Digital Warranty and After-Sales.</p>
         </div>
 
         <!-- Role Banner -->
-        <div class="bg-white border border-slate-200 rounded-3xl p-7 md:p-8 max-w-5xl mx-auto mb-12 shadow-sm">
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7 md:p-8 max-w-5xl mx-auto mb-12 shadow-sm">
             <div class="flex items-center gap-2 mb-5 border-b border-slate-200 pb-3">
                 <i class="fa-solid fa-user-gear text-blue-600"></i>
                 <h3 class="text-xs font-bold uppercase tracking-widest text-[#0F172A]">My Role</h3>
@@ -794,26 +925,26 @@
                 <div class="bg-blue-50/60 p-6 rounded-2xl border border-blue-100">
                     <h3 class="text-xs font-bold uppercase tracking-widest mb-3"><i class="fa-solid fa-lightbulb text-amber-500 mr-2"></i>Solution Design</h3>
                     <p class="text-sm text-slate-600 font-light leading-relaxed">
-                        ออกแบบ Centralized Operational Platform ให้ทุกแผนกทำงานบนฐานข้อมูลเดียวกัน พร้อมยกระดับ Customer Experience ด้วย Digital Warranty
+                        ออกแบบ Centralized Operational Platform ให้ทุกแผนกทำงานบนฐานข้อมูลเดียวกัน พร้อมยกระดับ Customer Experience ด้วย Digital Warranty แบบ O2O
                     </p>
                 </div>
 
                 <div class="bg-[#0F172A] p-7 rounded-3xl shadow-xl text-white">
                     <h3 class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-5 text-center">Business Impact</h3>
                     <ul class="text-sm text-slate-300 font-light space-y-2.5 list-disc pl-5">
-                        <li>ตรวจสอบเงื่อนไขราคาและข้อมูลสต็อกได้จากระบบ</li>
-                        <li>เพิ่ม Visibility ของ Installation Queue</li>
-                        <li>รองรับ Customer Self-Service (O2O)</li>
-                        <li>รองรับการตรวจสอบใบรับประกันออนไลน์</li>
+                        <li>ตรวจสอบเงื่อนไขราคาและข้อมูลสต็อกฟิล์มได้จากระบบเดียว</li>
+                        <li>เพิ่ม Visibility ของคิวงานติดตั้ง (Installation Queue)</li>
+                        <li>รองรับ Customer Self-Service (O2O) ลดงานแอดมินตอบคำถาม</li>
+                        <li>ตรวจสอบใบรับประกันและโควตาแพ็กเกจบริการออนไลน์ได้แบบ Real-time</li>
                     </ul>
                 </div>
             </div>
         </div>
 
         <!-- Digital Warranty Passport -->
-        <div class="bg-gradient-to-br from-indigo-950 to-[#0F172A] p-8 md:p-12 rounded-3xl text-white mb-16 shadow-2xl relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-amber-400 opacity-5 rounded-bl-full pointer-events-none"></div>
-            
+        <div class="bg-gradient-to-br from-indigo-950 to-[#0F172A] p-8 md:p-12 rounded-3xl text-white mb-16 shadow-2xl relative overflow-hidden print-light-box">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-amber-400 opacity-5 rounded-bl-full pointer-events-none no-print"></div>
+
             <div class="text-center mb-10 relative z-10">
                 <span class="text-[10px] font-bold tracking-[.2em] text-amber-400 uppercase">Customer Experience</span>
                 <h3 class="text-3xl font-bold text-amber-400 mt-2">Digital Warranty Passport</h3>
@@ -821,8 +952,8 @@
 
             <div class="flex flex-col xl:flex-row items-center justify-center gap-12 lg:gap-20 max-w-5xl mx-auto relative z-10">
                 <div class="grid sm:grid-cols-2 xl:grid-cols-1 gap-4 w-full max-w-md shrink-0">
-                    <figure><img src="assets/portfolio/portfolio-image-22.jpg" alt="XPEL Warranty Card Front" loading="lazy" class="block w-full h-auto rounded-xl border border-white/20"><figcaption class="mt-2 text-xs text-slate-300">ด้านหน้าบัตรรับประกัน</figcaption></figure>
-                    <figure><img src="assets/portfolio/portfolio-image-23.jpg" alt="XPEL Warranty Card Back" loading="lazy" class="block w-full h-auto rounded-xl border border-white/20"><figcaption class="mt-2 text-xs text-slate-300">ด้านหลังบัตรรับประกัน</figcaption></figure>
+                    <figure><img src="assets/portfolio/portfolio-image-22.jpg" alt="XPEL Warranty Card Front" loading="lazy" class="zoomable-img block w-full h-auto rounded-xl border border-white/20"><figcaption class="mt-2 text-xs text-slate-300">ด้านหน้าบัตรรับประกัน</figcaption></figure>
+                    <figure><img src="assets/portfolio/portfolio-image-23.jpg" alt="XPEL Warranty Card Back" loading="lazy" class="zoomable-img block w-full h-auto rounded-xl border border-white/20"><figcaption class="mt-2 text-xs text-slate-300">ด้านหลังบัตรรับประกัน</figcaption></figure>
                 </div>
 
                 <div class="max-w-xl">
@@ -830,7 +961,7 @@
                         เปลี่ยนรูปแบบการรับประกันสู่ <strong class="text-white font-medium border-b border-amber-400/50 pb-1">ระบบออนไลน์ 100%</strong> ลูกค้าสามารถสแกน QR Code ประจำรถเพื่อเข้าถึงสถานะ Warranty และประวัติการบริการแบบ Real-time
                     </p>
                     <div class="grid sm:grid-cols-2 gap-3">
-                        <span class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-emerald-400"><i class="fa-solid fa-qrcode mr-2"></i> Scan & Check</span>
+                        <span class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-emerald-400"><i class="fa-solid fa-qrcode mr-2"></i> Scan &amp; Check</span>
                         <span class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-emerald-400"><i class="fa-solid fa-leaf mr-2"></i> Paperless</span>
                         <span class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-amber-400"><i class="fa-solid fa-bolt mr-2"></i> Real-Time Status</span>
                         <span class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-xs text-blue-400"><i class="fa-solid fa-cloud mr-2"></i> Cloud Platform</span>
@@ -853,7 +984,7 @@
                         <span class="text-[10px] text-slate-400 ml-2 font-mono">warranty.login</span>
                     </div>
                     <div class="bg-slate-50 p-4 flex justify-center">
-                        <img src="assets/portfolio/portfolio-image-24.png" alt="XPEL Warranty Login" loading="lazy" class="max-w-[70%] rounded shadow-md" onerror="this.src='https://placehold.co/400x600/f5f5f5/333?text=Login'">
+                        <img src="assets/portfolio/portfolio-image-24.png" alt="XPEL Warranty Login" loading="lazy" class="zoomable-img max-w-[70%] rounded shadow-md" onerror="this.src='https://placehold.co/400x600/f5f5f5/333?text=Login'">
                     </div>
                 </div>
 
@@ -863,31 +994,31 @@
                         <span class="text-[10px] text-slate-400 ml-2 font-mono">warranty.dashboard</span>
                     </div>
                     <div class="bg-slate-50 p-4 flex justify-center">
-                        <img src="assets/portfolio/portfolio-image-25.png" alt="XPEL Warranty Dashboard" loading="lazy" class="max-w-[70%] rounded shadow-md" onerror="this.src='https://placehold.co/400x600/f5f5f5/333?text=Dashboard'">
+                        <img src="assets/portfolio/portfolio-image-25.png" alt="XPEL Warranty Dashboard" loading="lazy" class="zoomable-img max-w-[70%] rounded shadow-md" onerror="this.src='https://placehold.co/400x600/f5f5f5/333?text=Dashboard'">
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Digital Service Book (ca.jpg) -->
-        <div class="max-w-5xl mx-auto mb-16 bg-white border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
+        <!-- Digital Service Book -->
+        <div class="max-w-5xl mx-auto mb-16 bg-slate-50 border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
             <div class="grid md:grid-cols-2 gap-10 items-center">
                 <div>
                     <div class="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">After-Sales Retention</div>
-                    <h3 class="text-2xl font-bold mb-4">Digital Service Book & Quota Tracking</h3>
+                    <h3 class="text-2xl font-bold mb-4">Digital Service Book &amp; Quota Tracking</h3>
                     <p class="text-sm text-slate-600 font-light leading-relaxed mb-6">
                         สมุดประวัติแบบดิจิทัลสำหรับแพ็กเกจบริการ ช่วยให้ลูกค้าตรวจสอบโควต้าคงเหลือ และประวัติการเข้ารับบริการได้ทันที
                     </p>
                     <ul class="space-y-3 text-sm text-slate-600">
                         <li><i class="fa-solid fa-circle-check text-blue-500 mr-2"></i> Smart Quota Management</li>
-                        <li><i class="fa-solid fa-circle-check text-blue-500 mr-2"></i> Service Timeline & History</li>
+                        <li><i class="fa-solid fa-circle-check text-blue-500 mr-2"></i> Service Timeline &amp; History</li>
                         <li><i class="fa-solid fa-circle-check text-blue-500 mr-2"></i> Customer Self-Service Portal</li>
                     </ul>
                 </div>
 
                 <div class="flex justify-center">
                     <div class="max-w-[280px]">
-                        <img src="assets/portfolio/portfolio-image-26.jpg" alt="XPEL Digital Service Book" loading="lazy" class="w-full rounded-[28px] shadow-2xl border border-slate-200" onerror="this.src='https://placehold.co/400x800/1C1C1C/F59E0B?text=Service+History'">
+                        <img src="assets/portfolio/portfolio-image-26.jpg" alt="XPEL Digital Service Book" loading="lazy" class="zoomable-img w-full rounded-[28px] shadow-2xl border border-slate-200" onerror="this.src='https://placehold.co/400x800/1C1C1C/F59E0B?text=Service+History'">
                     </div>
                 </div>
             </div>
@@ -901,28 +1032,28 @@
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
-                <div class="soft-card bg-white p-6 rounded-3xl border border-slate-200">
+                <div class="soft-card bg-slate-50 p-6 rounded-3xl border border-slate-200">
                     <h4 class="font-bold text-sm mb-1">System Management Hub</h4>
                     <p class="text-xs text-slate-500 mb-4 font-light">Centralized access to operational modules.</p>
-                    <img src="assets/portfolio/portfolio-image-27.jpg" alt="XPEL System Management Hub" loading="lazy" class="w-full rounded-xl bg-black border border-slate-100" onerror="this.src='https://placehold.co/600x400/111/333?text=Hub'">
+                    <img src="assets/portfolio/portfolio-image-27.jpg" alt="XPEL System Management Hub" loading="lazy" class="zoomable-img w-full rounded-xl bg-black border border-slate-100" onerror="this.src='https://placehold.co/600x400/111/333?text=Hub'">
                 </div>
 
-                <div class="soft-card bg-white p-6 rounded-3xl border border-slate-200">
-                    <h4 class="font-bold text-sm mb-1">Admin & Inventory Portal</h4>
+                <div class="soft-card bg-slate-50 p-6 rounded-3xl border border-slate-200">
+                    <h4 class="font-bold text-sm mb-1">Admin &amp; Inventory Portal</h4>
                     <p class="text-xs text-slate-500 mb-4 font-light">Automated film stock calculation and monitoring.</p>
-                    <img src="assets/portfolio/portfolio-image-28.jpg" alt="XPEL Inventory Portal" loading="lazy" class="w-full rounded-xl border border-slate-100" onerror="this.src='https://placehold.co/600x300/F1F5F9/0F172A?text=Inventory'">
+                    <img src="assets/portfolio/portfolio-image-28.jpg" alt="XPEL Inventory Portal" loading="lazy" class="zoomable-img w-full rounded-xl border border-slate-100" onerror="this.src='https://placehold.co/600x300/F1F5F9/0F172A?text=Inventory'">
                 </div>
 
-                <div class="soft-card bg-white p-6 rounded-3xl border border-slate-200">
+                <div class="soft-card bg-slate-50 p-6 rounded-3xl border border-slate-200">
                     <h4 class="font-bold text-sm mb-1">Order Management Form</h4>
                     <p class="text-xs text-slate-500 mb-4 font-light">Business Rule Validation สำหรับป้องกันข้อมูลผิดพลาด</p>
-                    <img src="assets/portfolio/portfolio-image-29.jpg" alt="XPEL Order Management" loading="lazy" class="w-full rounded-xl border border-slate-100" onerror="this.src='https://placehold.co/600x300/F1F5F9/0F172A?text=Order+Form'">
+                    <img src="assets/portfolio/portfolio-image-29.jpg" alt="XPEL Order Management" loading="lazy" class="zoomable-img w-full rounded-xl border border-slate-100" onerror="this.src='https://placehold.co/600x300/F1F5F9/0F172A?text=Order+Form'">
                 </div>
 
-                <div class="soft-card bg-white p-6 rounded-3xl border border-slate-200">
+                <div class="soft-card bg-slate-50 p-6 rounded-3xl border border-slate-200">
                     <h4 class="font-bold text-sm mb-1">Installation Schedule</h4>
                     <p class="text-xs text-slate-500 mb-4 font-light">Multi-filter scheduling เพื่อบริหาร Capacity</p>
-                    <img src="assets/portfolio/portfolio-image-30.png" alt="XPEL Installation Schedule" loading="lazy" class="w-full rounded-xl border border-slate-100" onerror="this.src='https://placehold.co/600x300/F1F5F9/0F172A?text=Schedule'">
+                    <img src="assets/portfolio/portfolio-image-30.png" alt="XPEL Installation Schedule" loading="lazy" class="zoomable-img w-full rounded-xl border border-slate-100" onerror="this.src='https://placehold.co/600x300/F1F5F9/0F172A?text=Schedule'">
                 </div>
             </div>
 
@@ -931,7 +1062,7 @@
                 <div class="grid md:grid-cols-2 gap-8 items-center">
                     <div>
                         <div class="text-xs font-bold text-amber-400 uppercase tracking-widest mb-2">Technical Implementation</div>
-                        <h3 class="text-xl font-bold mb-3">Business Data Processing & Automation</h3>
+                        <h3 class="text-xl font-bold mb-3">Business Data Processing &amp; Automation</h3>
                         <p class="text-sm text-slate-300 font-light leading-relaxed mb-5">
                             Designed data transformation logic to consolidate operational data, automate calculations, validate business rules and generate management-ready datasets.
                         </p>
@@ -945,7 +1076,7 @@
                     <div class="bg-white p-4 rounded-2xl">
                         <h4 class="font-bold text-[#0F172A] text-sm mb-1"><i class="fa-solid fa-calculator text-blue-500 mr-2"></i>Sales Price Engine</h4>
                         <p class="text-xs text-slate-500 mb-3 font-light">Automated Pricing Logic Model</p>
-                        <img src="assets/portfolio/portfolio-image-31.png" alt="XPEL Sales Price Engine" loading="lazy" class="w-full rounded border border-slate-200" onerror="this.src='https://placehold.co/600x250/F1F5F9/0F172A?text=Price+Engine'">
+                        <img src="assets/portfolio/portfolio-image-31.png" alt="XPEL Sales Price Engine" loading="lazy" class="zoomable-img w-full rounded border border-slate-200" onerror="this.src='https://placehold.co/600x250/F1F5F9/0F172A?text=Price+Engine'">
                     </div>
                 </div>
             </div>
@@ -956,59 +1087,404 @@
 
 
 <!-- ========================================================= -->
-<!-- HOW I WORK -->
+<!-- 04 HRM & SHIFT OPERATIONS (EXTENDED MODULE)               -->
 <!-- ========================================================= -->
 
+<section id="hr-portfolio" class="bg-slate-50 border-b border-slate-200 py-20 relative overflow-hidden" aria-labelledby="hr-portfolio-title">
+    <div class="project-number no-print">04</div>
+    <div class="max-w-6xl mx-auto px-5 md:px-8 relative z-10">
 
-<section id="how-i-work" class="bg-slate-900 text-white py-20">
-    <div class="max-w-6xl mx-auto px-5 lg:px-6">
-        <div class="text-center mb-12">
-            <div class="text-xs font-bold text-blue-400 tracking-[.2em] uppercase mb-3">Business Analysis Approach</div>
-            <h2 class="text-3xl font-bold mb-4">How I Work</h2>
-            <p class="text-slate-400 font-light text-sm max-w-2xl mx-auto">ผมมองระบบจาก Business Problem ก่อน Technology แล้วค่อยออกแบบ Solution ที่สามารถนำไปใช้งานจริงได้</p>
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <div class="flex items-center justify-center gap-2 mb-3">
+                <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-indigo-200">
+                    <i class="fa-solid fa-users-gear mr-1"></i> Extended Internal Module • RepairOps
+                </span>
+            </div>
+            <div class="text-xs font-bold text-indigo-600 tracking-[.2em] uppercase mb-2">04 — HRM &amp; WORKFORCE OPERATIONS</div>
+            <h2 id="hr-portfolio-title" class="text-3xl md:text-5xl font-extrabold text-[#0F172A] mb-4">
+                HR Management &amp; Shift Scheduling
+            </h2>
+            <p class="text-base md:text-lg text-slate-600 font-light max-w-3xl mx-auto">
+                ออกแบบระบบบริหารงานบุคคลสำหรับทีมปฏิบัติการหลายสาขา เชื่อมโยงการลงเวลาด้วยพิกัด GPS การจัดตารางเวร การอนุมัติวันลา และการสรุปชั่วโมงทำงานสำหรับรอบเงินเดือนไว้ในระบบเดียว
+            </p>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:bg-white/10 transition-colors">
-                <div class="text-blue-400 text-xl mb-3"><i class="fa-solid fa-comments"></i></div>
-                <div class="text-xs font-bold">Stakeholder</div>
-                <div class="text-[10px] text-slate-400 mt-1">Interview</div>
+                <div class="case-summary" aria-label="HRM problem, solution, and operational change">
+            <article class="case-summary__card case-summary__problem">
+                <span class="case-summary__label">Before · Problem</span>
+                <h3>Attendance and workforce records were hard to review together</h3>
+                <p>Managers need a clear view of branch attendance, off-site check-ins, leave requests, and work schedules in one place.</p>
+            </article>
+            <article class="case-summary__card case-summary__solution">
+                <span class="case-summary__label">System response · Solution</span>
+                <h3>Central HR and shift operations</h3>
+                <p>The HRM module brings GPS attendance, employee records, shift scheduling, leave approval, and payroll inputs into a shared workflow.</p>
+            </article>
+            <article class="case-summary__card case-summary__outcome">
+                <span class="case-summary__label">After · Operational change</span>
+                <h3>Managers can review and approve from one view</h3>
+                <p>Attendance and leave information is easier to check across branches, with requests and approvals visible in the manager dashboard.</p>
+            </article>
+        </div>
+<!-- 4 HRM Feature Cards -->
+        <div class="grid sm:grid-cols-2 gap-5 mb-10">
+            <article class="soft-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-sm"><i class="fa-solid fa-location-dot"></i></span>
+                    <h3 class="font-extrabold text-[#0F172A]">เช็กอิน GPS และประวัติเข้างาน</h3>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 font-light">บันทึกเวลาเข้า–ออกงานพร้อมตรวจสอบพิกัดตามรัศมีสาขาที่สังกัด ดูประวัติรายวันหรือรายเดือน กรณีปฏิบัติงานนอกพื้นที่สามารถระบุเหตุผลเพื่อส่งให้ผู้จัดการอนุมัติได้</p>
+            </article>
+
+            <article class="soft-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm"><i class="fa-solid fa-calendar-check"></i></span>
+                    <h3 class="font-extrabold text-[#0F172A]">จัดกะ วันหยุด และอนุมัติลา</h3>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 font-light">จัดตารางเวรรายเดือน กำหนดเวลาเข้างานและวันหยุดรายบุคคล เลือกผูกวันหยุดตามปฏิทินบริษัทได้ พร้อมระบบยื่นและกดอนุมัติคำขอลาออนไลน์ในคลิกเดียว</p>
+            </article>
+
+            <article class="soft-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm"><i class="fa-solid fa-shield-halved"></i></span>
+                    <h3 class="font-extrabold text-[#0F172A]">ภาพรวม HR และตรวจสอบอุปกรณ์</h3>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 font-light">แดชบอร์ด Manager Overview แสดงยอดมาทำงาน สาย ขาด และลางานแยกตามสาขา พร้อมประวัติอุปกรณ์ที่ใช้ล็อกอินเพื่อป้องกันการลงเวลาแทนกัน</p>
+            </article>
+
+            <article class="soft-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 mb-2">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm"><i class="fa-solid fa-coins"></i></span>
+                    <h3 class="font-extrabold text-[#0F172A]">เชื่อมข้อมูลรอบเงินเดือนและ OT</h3>
+                </div>
+                <p class="text-sm leading-relaxed text-slate-600 font-light">รวบรวมข้อมูลเวลาเข้างาน วันลา และชั่วโมงล่วงเวลาที่ผ่านการอนุมัติแล้ว เพื่อส่งต่อให้ฝ่ายบุคคลใช้คำนวณเงินเดือนและค่า OT รายเดือนได้อย่างแม่นยำ</p>
+            </article>
+        </div>
+
+        <!-- HRM UI Screenshots (Inside max-w-6xl container) -->
+        <div class="grid md:grid-cols-2 gap-6 mb-8">
+            <figure class="soft-card rounded-3xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col justify-between">
+                <div class="browser">
+                    <div class="browser-header no-print">
+                        <span class="browser-dot dot-red"></span>
+                        <span class="browser-dot dot-yellow"></span>
+                        <span class="browser-dot dot-green"></span>
+                        <span class="text-[11px] text-slate-400 ml-2 font-mono">HRM • Employee GPS Attendance</span>
+                    </div>
+                    <img src="assets/portfolio/hr-attendance.png" class="zoomable-img block w-full h-auto" loading="lazy" alt="HR attendance and employee GPS check-in system">
+                </div>
+                <figcaption class="px-2 pt-3">
+                    <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm font-bold text-slate-800">Employee GPS Check-In &amp; Attendance</strong>
+                        <span class="text-[10px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold uppercase">Time Tracking</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-light">หน้าจอลงเวลาเข้า–ออกงานของพนักงาน ตรวจสอบตำแหน่งพิกัด GPS อัตโนมัติตามสาขาที่สังกัด</p>
+                </figcaption>
+            </figure>
+
+            <figure class="soft-card rounded-3xl border border-slate-200 bg-white p-4 shadow-sm flex flex-col justify-between">
+                <div class="browser">
+                    <div class="browser-header no-print">
+                        <span class="browser-dot dot-red"></span>
+                        <span class="browser-dot dot-yellow"></span>
+                        <span class="browser-dot dot-green"></span>
+                        <span class="text-[11px] text-slate-400 ml-2 font-mono">HRM • Manager Overview &amp; Leave Approval</span>
+                    </div>
+                    <img src="assets/portfolio/hr-operations.png" class="zoomable-img block w-full h-auto" loading="lazy" alt="HR operations dashboard and leave approval workflow">
+                </div>
+                <figcaption class="px-2 pt-3">
+                    <div class="flex items-center justify-between mb-1">
+                        <strong class="text-sm font-bold text-slate-800">Manager Overview &amp; Leave Workflow</strong>
+                        <span class="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded font-bold uppercase">HR Dashboard</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-light">ภาพรวมสถิติทีมรายวัน (มาทำงาน สาย ขาด ลา) กรองตามสาขาได้ พร้อมจัดการคำขอลาที่รออนุมัติ</p>
+                </figcaption>
+            </figure>
+        </div>
+
+        <!-- Sample Shift Table -->
+        <figure class="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs whitespace-nowrap">
+                    <caption class="text-left font-bold text-sm text-slate-800 mb-3">โครงสร้างตารางเวรรายเดือน · ตัวอย่างการตั้งค่ากะการทำงาน</caption>
+                    <thead class="bg-slate-100 text-slate-700">
+                        <tr>
+                            <th scope="col" class="p-3 rounded-l-lg">พนักงาน</th>
+                            <th scope="col" class="p-3">สาขา</th>
+                            <th scope="col" class="p-3">จันทร์–ศุกร์</th>
+                            <th scope="col" class="p-3">เสาร์</th>
+                            <th scope="col" class="p-3 rounded-r-lg">อาทิตย์</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-600">
+                        <tr class="border-b border-slate-100">
+                            <th scope="row" class="p-3 font-semibold text-slate-800">พนักงาน A (ฝ่ายหน้างาน)</th>
+                            <td class="p-3">สาขานวมินทร์</td>
+                            <td class="p-3">08:00 – 17:00</td>
+                            <td class="p-3">08:00 – 17:00</td>
+                            <td class="p-3 text-rose-600 font-medium">หยุดประจำสัปดาห์</td>
+                        </tr>
+                        <tr>
+                            <th scope="row" class="p-3 font-semibold text-slate-800">พนักงาน B (ฝ่ายสำนักงาน)</th>
+                            <td class="p-3">สำนักงานใหญ่</td>
+                            <td class="p-3">09:00 – 18:00</td>
+                            <td class="p-3 text-rose-600 font-medium">หยุดประจำสัปดาห์</td>
+                            <td class="p-3 text-rose-600 font-medium">หยุดประจำสัปดาห์</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:bg-white/10 transition-colors">
-                <div class="text-blue-400 text-xl mb-3"><i class="fa-solid fa-magnifying-glass"></i></div>
-                <div class="text-xs font-bold">Analyze</div>
-                <div class="text-[10px] text-slate-400 mt-1">Pain Points</div>
+        </figure>
+
+    </div>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- HOW I WORK (5 FRAMEWORKS & WEB SYSTEM ARCHITECTURE)       -->
+<!-- ========================================================= -->
+
+<section id="how-i-work" class="bg-white border-b border-slate-200 py-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 lg:px-6 relative z-10">
+
+        <!-- Section Header -->
+        <div class="max-w-4xl mx-auto text-center mb-12">
+            <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest border border-blue-200 mb-3">
+                <i class="fa-solid fa-layer-group"></i> Methodology &amp; System Mindset
             </div>
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:bg-white/10 transition-colors">
-                <div class="text-blue-400 text-xl mb-3"><i class="fa-solid fa-diagram-project"></i></div>
-                <div class="text-xs font-bold">Process</div>
-                <div class="text-[10px] text-slate-400 mt-1">As-Is / To-Be</div>
+            <h2 class="text-3xl md:text-5xl font-extrabold text-[#0F172A] mb-4">How I Work</h2>
+            <p class="text-slate-600 font-light max-w-2xl mx-auto text-sm md:text-base leading-relaxed mb-6">
+                ผมไม่ได้เริ่มวางระบบจากการเขียนหน้าจอ แต่เริ่มจากการจัดระเบียบความคิด ประสานความต้องการของคนข้ามแผนก และล็อกกติกาธุรกิจให้ชัดเจน ก่อนแปลงเป็นโครงสร้างเว็บระบบที่ใช้งานได้จริง
+            </p>
+
+            <!-- 4 Core Dimensions -->
+            <div class="flex flex-wrap justify-center gap-2.5 text-xs font-medium text-slate-700">
+                <span class="bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-full shadow-sm">
+                    <strong class="text-blue-600">01 Business:</strong> เข้าใจกลยุทธ์และเป้าหมายองค์กร
+                </span>
+                <span class="bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-full shadow-sm">
+                    <strong class="text-indigo-600">02 People &amp; Management:</strong> ประสานงานข้ามฝ่ายและพัฒนาทีม
+                </span>
+                <span class="bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-full shadow-sm">
+                    <strong class="text-amber-600">03 Process:</strong> ออกแบบ Workflow ลดจุดคอขวด
+                </span>
+                <span class="bg-slate-50 border border-slate-200 px-3.5 py-1.5 rounded-full shadow-sm">
+                    <strong class="text-emerald-600">04 Technology:</strong> วางโครงสร้างเว็บและข้อมูลให้แม่นยำ
+                </span>
             </div>
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:bg-white/10 transition-colors">
-                <div class="text-blue-400 text-xl mb-3"><i class="fa-solid fa-list-check"></i></div>
-                <div class="text-xs font-bold">Requirements</div>
-                <div class="text-[10px] text-slate-400 mt-1">Business Rules</div>
+        </div>
+
+        <!-- 5 Frameworks Step-by-Step Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-6 gap-6 max-w-6xl mx-auto mb-12">
+
+            <!-- Step 01: ORID -->
+            <div class="soft-card lg:col-span-2 bg-slate-50 border border-slate-200 p-6 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-blue-100/80 border border-blue-200 flex items-center justify-center text-blue-700">
+                            <i class="fa-solid fa-comments"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-blue-700 bg-white px-3 py-1 rounded-full border border-blue-200 uppercase tracking-wider">
+                            Step 01 • ORID
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#0F172A] mb-2">บริหารการประชุมและตกผลึกโจทย์</h3>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed mb-4">
+                        ใช้กระบวนการ <strong class="text-slate-800 font-medium">ORID</strong> รวบรวมความต้องการจากผู้บริหารและ Stakeholders อย่างเป็นระบบ ไล่จากข้อเท็จจริงหน้างาน จุดที่ทีมปฏิบัติงานติดขัด ผลกระทบต่อธุรกิจ จนได้ข้อสรุปลำดับความสำคัญที่ชัดเจนตรงกัน
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 font-medium">
+                    <i class="fa-solid fa-check text-blue-600 mr-1"></i> Output: โจทย์ธุรกิจชัด • ลำดับเฟสงานตรงเป้า
+                </div>
             </div>
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:bg-white/10 transition-colors">
-                <div class="text-blue-400 text-xl mb-3"><i class="fa-solid fa-layer-group"></i></div>
-                <div class="text-xs font-bold">Solution</div>
-                <div class="text-[10px] text-slate-400 mt-1">Architecture</div>
+
+            <!-- Step 02: LEAPS -->
+            <div class="soft-card lg:col-span-2 bg-slate-50 border border-slate-200 p-6 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-indigo-100/80 border border-indigo-200 flex items-center justify-center text-indigo-700">
+                            <i class="fa-solid fa-people-arrows"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-indigo-700 bg-white px-3 py-1 rounded-full border border-indigo-200 uppercase tracking-wider">
+                            Step 02 • LEAPS
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#0F172A] mb-2">เชื่อมรอยต่อและประสานงานข้ามแผนก</h3>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed mb-4">
+                        ประยุกต์ใช้ <strong class="text-slate-800 font-medium">LEAPS Model</strong> จัดการความขัดแย้งและประสานความต้องการระหว่างฝ่ายปฏิบัติการหน้างานที่ต้องการความคล่องตัว กับฝ่ายคลัง/บัญชีที่ต้องการความรัดกุม เพื่อสร้างกติกากลางที่ทุกฝ่ายยอมรับร่วมกัน
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 font-medium">
+                    <i class="fa-solid fa-check text-indigo-600 mr-1"></i> Output: กติกากลางข้ามฝ่าย (Shared Rules)
+                </div>
             </div>
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:bg-white/10 transition-colors">
-                <div class="text-blue-400 text-xl mb-3"><i class="fa-solid fa-code"></i></div>
-                <div class="text-xs font-bold">Build</div>
-                <div class="text-[10px] text-slate-400 mt-1">Prototype</div>
+
+            <!-- Step 03: 5W2H -->
+            <div class="soft-card lg:col-span-2 bg-slate-50 border border-slate-200 p-6 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-amber-100/80 border border-amber-200 flex items-center justify-center text-amber-700">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-amber-700 bg-white px-3 py-1 rounded-full border border-amber-200 uppercase tracking-wider">
+                            Step 03 • 5W2H
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#0F172A] mb-2">วิเคราะห์ Requirements ล็อกขอบเขตระบบ</h3>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed mb-4">
+                        กำหนดขอบเขตงานด้วยหลัก <strong class="text-slate-800 font-medium">5W2H</strong> แยกเป้าหมาย ข้อมูล สถานีงาน หน้าที่ผู้รับผิดชอบ และจุดตัดเวลาของเหตุการณ์ให้ชัดเจน (เช่น แยกวันนัดหมาย วันรับรถจริง และวันออกบิล) ก่อนขึ้นพิมพ์เขียวฐานข้อมูล
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 font-medium">
+                    <i class="fa-solid fa-check text-amber-600 mr-1"></i> Output: Data Schema &amp; Role Matrix ที่รัดกุม
+                </div>
             </div>
-            <div class="bg-white/5 border border-white/10 rounded-2xl p-4 text-center hover:bg-white/10 transition-colors">
-                <div class="text-blue-400 text-xl mb-3"><i class="fa-solid fa-vial"></i></div>
-                <div class="text-xs font-bold">Validate</div>
-                <div class="text-[10px] text-slate-400 mt-1">UAT / Feedback</div>
+
+            <!-- Step 04: PDCA -->
+            <div class="soft-card lg:col-span-3 bg-slate-50 border border-slate-200 p-6 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-emerald-100/80 border border-emerald-200 flex items-center justify-center text-emerald-700">
+                            <i class="fa-solid fa-arrows-spin"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-emerald-700 bg-white px-3 py-1 rounded-full border border-emerald-200 uppercase tracking-wider">
+                            Step 04 • PDCA
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#0F172A] mb-2">ส่งมอบเป็นเฟสและยกระดับ Business Process ต่อเนื่อง</h3>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed mb-4">
+                        ขับเคลื่อนการพัฒนาระบบด้วยวงจร <strong class="text-slate-800 font-medium">PDCA</strong> เริ่มต้นพิสูจน์กระบวนการด้วย MVP เพื่อเก็บข้อมูลหน้างานจริง วัดผลคอขวดผ่าน Dashboard และรายงานอัตโนมัติ แล้วนำกลับมาปรับปรุง Operational Efficiency ก่อนขยายสู่ Custom Enterprise Web Application
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 font-medium">
+                    <i class="fa-solid fa-check text-emerald-600 mr-1"></i> Output: ลดความเสี่ยงโปรเจกต์ • ระบบตอบโจทย์หน้างานจริง
+                </div>
             </div>
-            <div class="bg-blue-600 rounded-2xl p-4 text-center shadow-lg shadow-blue-900/30">
-                <div class="text-white text-xl mb-3"><i class="fa-solid fa-chart-line"></i></div>
-                <div class="text-xs font-bold">Improve</div>
-                <div class="text-[10px] text-blue-100 mt-1">Data & BI</div>
+
+            <!-- Step 05: GROW -->
+            <div class="soft-card md:col-span-2 lg:col-span-3 bg-slate-50 border border-slate-200 p-6 rounded-3xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-10 h-10 rounded-2xl bg-purple-100/80 border border-purple-200 flex items-center justify-center text-purple-700">
+                            <i class="fa-solid fa-seedling"></i>
+                        </span>
+                        <span class="text-[11px] font-bold text-purple-700 bg-white px-3 py-1 rounded-full border border-purple-200 uppercase tracking-wider">
+                            Step 05 • GROW
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-[#0F172A] mb-2">พัฒนาทีมให้ใช้ข้อมูลวิเคราะห์และแก้ปัญหาด้วยตัวเอง</h3>
+                    <p class="text-xs text-slate-600 font-light leading-relaxed mb-4">
+                        ประยุกต์ใช้ <strong class="text-slate-800 font-medium">GROW Model</strong> โค้ชทีมปฏิบัติการและหัวหน้างานในช่วงเปลี่ยนผ่าน ให้เข้าใจเป้าหมาย มองเห็นสถานะคิวงานจริงจากระบบ ประเมินทางเลือก และตัดสินใจแก้ปัญหาหน้างานได้ด้วยตัวเองอย่างยั่งยืน
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 font-medium">
+                    <i class="fa-solid fa-check text-purple-600 mr-1"></i> Output: ทีมยอมรับการเปลี่ยนแปลงและใช้งานระบบได้จริง
+                </div>
             </div>
+
+        </div>
+
+        <!-- Web System Architecture Principles Banner -->
+        <div class="bg-[#0F172A] p-7 md:p-9 rounded-3xl shadow-xl text-white max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <div class="text-xs font-bold text-emerald-400 uppercase tracking-widest mb-1.5">
+                    Web System Architecture Principles
+                </div>
+                <h3 class="text-lg md:text-2xl font-bold text-white mb-2">
+                    หลักการวางโครงสร้างเว็บระบบจากพิมพ์เขียวธุรกิจ
+                </h3>
+                <p class="text-xs text-slate-400 font-light">
+                    แปลงข้อตกลงจากการวิเคราะห์หน้างาน สู่โครงสร้างระบบที่มีมาตรฐาน ตรวจสอบย้อนหลังได้ และพร้อมส่งต่อขยายสเกล
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="border border-slate-800 rounded-2xl p-4">
+                    <div class="text-blue-400 text-sm font-bold mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-database"></i> Single Source of Truth
+                    </div>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        ออกแบบ Relational Schema ให้ทุกแผนกอ้างอิงรหัสหลักชุดเดียวกัน (เช่น Job ID / Booking ID) ขจัดปัญหาการคีย์ซ้ำและ Data Silos
+                    </p>
+                </div>
+
+                <div class="border border-slate-800 rounded-2xl p-4">
+                    <div class="text-indigo-400 text-sm font-bold mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-gears"></i> Centralized Rules
+                    </div>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        ฝัง Business Logic เช่น กฎคำนวณโควตาซ่อม ราคา และเงื่อนไขวางบิลไว้ที่แกนกลางระบบ เพื่อให้ทุกสาขาใช้มาตรฐานเดียวกัน
+                    </p>
+                </div>
+
+                <div class="border border-slate-800 rounded-2xl p-4">
+                    <div class="text-emerald-400 text-sm font-bold mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield"></i> Role-Based &amp; Secure
+                    </div>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        แยกหน้าทำงานตามบทบาทจริง พร้อมจำกัดขอบเขตข้อมูลสาธารณะและลิงก์ติดตามสถานะแบบมีอายุเวลา (Expiring Token)
+                    </p>
+                </div>
+
+                <div class="border border-slate-800 rounded-2xl p-4">
+                    <div class="text-amber-400 text-sm font-bold mb-1.5 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> AI-Augmented Delivery
+                    </div>
+                    <p class="text-xs text-slate-300 font-light leading-relaxed">
+                        ควบคุมสถาปัตยกรรมระบบ โครงสร้างฐานข้อมูล และการทำ UAT ด้วยตัวเอง พร้อมประยุกต์ใช้ AI เร่งสปีดการพัฒนาขึ้นระบบจริง
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ========================================================= -->
+<!-- CORE CAPABILITIES -->
+<!-- ========================================================= -->
+
+<section id="capabilities" class="bg-slate-50 border-b border-slate-200 py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-5 lg:px-6">
+        <div class="text-center mb-10">
+            <div class="text-xs font-bold text-blue-700 tracking-[.2em] uppercase mb-3">Core Capabilities</div>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-[#0F172A] mb-4">Business Analysis &amp; System Delivery</h2>
+            <p class="text-slate-600 max-w-3xl mx-auto">ความสามารถตั้งแต่ทำความเข้าใจกระบวนการและความต้องการทางธุรกิจ ไปจนถึงออกแบบ พัฒนา ทดสอบ และผลักดันระบบให้ใช้งานจริงในองค์กร</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-4">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-2">Business Analysis &amp; Process Improvement</h3>
+                <p class="text-sm leading-relaxed text-slate-600">วิเคราะห์ Business Requirements และ As-Is Process เพื่อค้นหาคอขวดและขั้นตอนซ้ำซ้อน แล้วออกแบบ To-Be Process และ Workflow เพื่อยกระดับ Operational Efficiency</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-2">Requirements Gathering &amp; System Scoping</h3>
+                <p class="text-sm leading-relaxed text-slate-600">รวบรวมและจัดระเบียบความต้องการจากผู้บริหาร Stakeholders และ End Users ด้วยหลัก 5W2H และ ORID ก่อนแปลงเป็น System Requirements และ Functional Specifications ที่ชัดเจน</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-2">System Design &amp; Custom Web Application Development</h3>
+                <p class="text-sm leading-relaxed text-slate-600">ออกแบบสถาปัตยกรรมและพัฒนา Custom Web Application ตั้งแต่ Frontend, Backend และ RESTful API จนถึง Database Integration รองรับตั้งแต่ระยะ MVP จนถึง Production บน Vercel Cloud</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-2">Data Modeling &amp; Database Design</h3>
+                <p class="text-sm leading-relaxed text-slate-600">ออกแบบ Data Model, ERD และ Relational Database Schema ตามหลัก Single Source of Truth ให้รองรับการเชื่อมข้อมูลข้ามแผนกและการขยายระบบด้วย SQL และ PostgreSQL</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-2">API Integration &amp; Business Automation</h3>
+                <p class="text-sm leading-relaxed text-slate-600">พัฒนาระบบเชื่อมต่อ LINE Messaging API, Automated Bot Reporting และ Data Pipeline (ETL) เพื่อลดการคีย์ข้อมูลด้วยมือ ลดภาระการตามงาน และป้องกันความผิดพลาด</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-2">Business Intelligence &amp; Operational Dashboards</h3>
+                <p class="text-sm leading-relaxed text-slate-600">ออกแบบ Operational &amp; Executive Dashboards ทั้งบน Web Application และ Looker Studio เพื่อติดตาม KPI งานค้าง (WIP) และสนับสนุนการตัดสินใจด้วยข้อมูลจริง</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-2">UAT, Testing &amp; Iterative Optimization</h3>
+                <p class="text-sm leading-relaxed text-slate-600">วางแผนทดสอบ UAT ร่วมกับผู้ใช้งานจริง ตรวจสอบ Business Logic, Data Accuracy และสิทธิ์การใช้งาน พร้อมปรับปรุงระบบอย่างต่อเนื่องตามวงจร PDCA</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 md:p-6 shadow-sm">
+                <h3 class="text-base font-extrabold text-[#0F172A] mb-2">Cross-Functional Alignment &amp; Team Adoption</h3>
+                <p class="text-sm leading-relaxed text-slate-600">ประสานความต้องการและคลี่คลายความเห็นต่างระหว่างหน้างาน คลัง และบัญชี (LEAPS) พร้อมโค้ชทีมปฏิบัติการให้ใช้งานระบบวิเคราะห์และแก้ปัญหาหน้างานได้เอง (GROW)</p>
+            </article>
         </div>
     </div>
 </section>
@@ -1018,103 +1494,60 @@
 <!-- TECH STACK -->
 <!-- ========================================================= -->
 
-<section id="capabilities" class="bg-white border-b border-slate-200 py-16 md:py-20">
-<div class="max-w-6xl mx-auto px-5 lg:px-6">
-<div class="text-center mb-10">
-<div class="text-xs font-bold text-blue-700 tracking-[.2em] uppercase mb-3">Core Capabilities</div>
-<h2 class="text-3xl md:text-4xl font-extrabold text-[#0F172A] mb-4">Business Analysis &amp; System Delivery</h2>
-<p class="text-slate-600 max-w-3xl mx-auto">ความสามารถตั้งแต่ทำความเข้าใจกระบวนการและความต้องการทางธุรกิจ ไปจนถึงออกแบบ พัฒนา ทดสอบ และนำระบบไปใช้งาน</p>
-</div>
-<div class="grid md:grid-cols-2 gap-4">
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-<h3 class="text-base font-extrabold text-[#0F172A] mb-2">Business Analysis &amp; Process Improvement</h3>
-<p class="text-sm leading-relaxed text-slate-600">วิเคราะห์ Business Requirements และ As-Is Process เพื่อค้นหาปัญหาและขั้นตอนซ้ำซ้อน แล้วออกแบบ To-Be Process และ Workflow เพื่อเพิ่มประสิทธิภาพการดำเนินงาน</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-<h3 class="text-base font-extrabold text-[#0F172A] mb-2">Requirements Gathering &amp; System Analysis</h3>
-<p class="text-sm leading-relaxed text-slate-600">รวบรวมและวิเคราะห์ความต้องการจากผู้บริหาร Stakeholders และ End Users แล้วแปลง Business Needs เป็น System Requirements, Workflow และ Functional Specifications สำหรับการพัฒนา</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-<h3 class="text-base font-extrabold text-[#0F172A] mb-2">System Design &amp; Custom Web Application Development</h3>
-<p class="text-sm leading-relaxed text-slate-600">ออกแบบและพัฒนา Custom Web Application ตั้งแต่ Frontend, Backend และ RESTful API จนถึง Database Integration รองรับการพัฒนาตั้งแต่ MVP และ Production Deployment บน Vercel Cloud</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-<h3 class="text-base font-extrabold text-[#0F172A] mb-2">Data Modeling &amp; Database Design</h3>
-<p class="text-sm leading-relaxed text-slate-600">ออกแบบ Data Model, ERD และ Database Schema ให้รองรับโครงสร้างข้อมูลและการขยายระบบ พร้อมจัดการฐานข้อมูลด้วย SQL และ PostgreSQL</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-<h3 class="text-base font-extrabold text-[#0F172A] mb-2">Data Integration &amp; Business Automation</h3>
-<p class="text-sm leading-relaxed text-slate-600">เชื่อมโยงข้อมูลจากหลายแหล่งด้วย Data Integration และ ETL พร้อมพัฒนา Automation เพื่อลดการคีย์ข้อมูลด้วยมือ งานซ้ำซ้อน และข้อผิดพลาดในการทำงาน</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-<h3 class="text-base font-extrabold text-[#0F172A] mb-2">Business Intelligence &amp; Operational Dashboards</h3>
-<p class="text-sm leading-relaxed text-slate-600">ออกแบบ BI และ Operational Dashboards ด้วย Looker Studio เพื่อติดตาม KPI และผลการดำเนินงาน พร้อม Executive Dashboard สำหรับสนับสนุนการตัดสินใจด้วยข้อมูล</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-<h3 class="text-base font-extrabold text-[#0F172A] mb-2">UAT, Testing &amp; Production Deployment</h3>
-<p class="text-sm leading-relaxed text-slate-600">วางแผน UAT ร่วมกับผู้ใช้งานและ Stakeholders ตรวจสอบ Functional Requirements, Data Accuracy และ System Behavior พร้อม Debug และแก้ไขก่อนนำระบบขึ้น Production</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5 md:p-6">
-<h3 class="text-base font-extrabold text-[#0F172A] mb-2">Stakeholder Management &amp; Cross-Functional Collaboration</h3>
-<p class="text-sm leading-relaxed text-slate-600">ทำงานร่วมกับผู้บริหาร ทีม Operations, End Users และทีมพัฒนา เพื่อกำหนด Requirements และ Solution ให้สอดคล้องกับ Business Objectives ตั้งแต่เริ่มวิเคราะห์จนถึงนำระบบไปใช้งานจริง</p>
-</article>
-</div>
-</div>
-</section>
-<section id="techstack" class="bg-slate-50 border-b border-slate-200 py-20">
+<section id="techstack" class="bg-white border-b border-slate-200 py-20">
     <div class="max-w-6xl mx-auto px-5 lg:px-6">
         <div class="text-center mb-12">
             <div class="text-xs font-bold text-slate-400 tracking-[.2em] uppercase mb-3">Technical Foundations</div>
-            <h2 class="text-3xl font-bold text-[#0F172A] mb-4">TECHNICAL SKILLS</h2>
+            <h2 class="text-3xl font-bold text-[#0F172A] mb-4">TECHNICAL SKILLS &amp; FRAMEWORKS</h2>
             <div class="w-12 h-1 bg-blue-600 mx-auto"></div>
         </div>
-        
+
         <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
-                <h3 class="text-[#0F172A] font-bold text-sm mb-4 flex flex-col items-center gap-2 border-b border-slate-100 pb-4 text-center">
-                    <i class="fa-solid fa-sitemap text-blue-500 text-2xl"></i> Analysis & Design
+            <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
+                <h3 class="text-[#0F172A] font-bold text-sm mb-4 flex flex-col items-center gap-2 border-b border-slate-200 pb-4 text-center">
+                    <i class="fa-solid fa-sitemap text-blue-500 text-2xl"></i> Analysis &amp; Management
                 </h3>
                 <ul class="text-[11px] sm:text-xs text-slate-600 font-light space-y-2 list-disc pl-4">
-                    <li>Business Analysis</li>
-                    <li>Process & Workflow Design</li>
-                    <li>System Design</li>
-                    <li>Data Modeling</li>
+                    <li>Business &amp; Systems Analysis</li>
+                    <li>As-Is / To-Be Process Design</li>
+                    <li>5W2H, ORID &amp; PDCA</li>
+                    <li>LEAPS &amp; GROW Coaching</li>
                 </ul>
             </div>
-            
-            <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
-                <h3 class="text-[#0F172A] font-bold text-sm mb-4 flex flex-col items-center gap-2 border-b border-slate-100 pb-4 text-center">
-                    <i class="fa-solid fa-database text-purple-500 text-2xl"></i> Data & Database
+
+            <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
+                <h3 class="text-[#0F172A] font-bold text-sm mb-4 flex flex-col items-center gap-2 border-b border-slate-200 pb-4 text-center">
+                    <i class="fa-solid fa-database text-purple-500 text-2xl"></i> Data &amp; Database
                 </h3>
                 <ul class="text-[11px] sm:text-xs text-slate-600 font-light space-y-2 list-disc pl-4">
-                    <li>SQL</li>
-                    <li>PostgreSQL</li>
-                    <li>Relational DB Concepts</li>
+                    <li>PostgreSQL &amp; SQL</li>
+                    <li>Relational DB &amp; ERD Design</li>
                     <li>Data Transformation (ETL)</li>
+                    <li>XML / Schema Mapping</li>
                 </ul>
             </div>
-            
-            <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
-                <h3 class="text-[#0F172A] font-bold text-sm mb-4 flex flex-col items-center gap-2 border-b border-slate-100 pb-4 text-center">
-                    <i class="fa-solid fa-code text-emerald-500 text-2xl"></i> Development
+
+            <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
+                <h3 class="text-[#0F172A] font-bold text-sm mb-4 flex flex-col items-center gap-2 border-b border-slate-200 pb-4 text-center">
+                    <i class="fa-solid fa-code text-emerald-500 text-2xl"></i> System Development
                 </h3>
                 <ul class="text-[11px] sm:text-xs text-slate-600 font-light space-y-2 list-disc pl-4">
                     <li>HTML / CSS / JavaScript</li>
-                    <li>Node.js / Express</li>
-                    <li>Google Apps Script</li>
-                    <li>AppSheet</li>
+                    <li>Node.js / Express / REST API</li>
+                    <li>LINE Messaging API &amp; Bot</li>
+                    <li>Google Apps Script &amp; AppSheet</li>
                 </ul>
             </div>
-            
-            <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
-                <h3 class="text-[#0F172A] font-bold text-sm mb-4 flex flex-col items-center gap-2 border-b border-slate-100 pb-4 text-center">
-                    <i class="fa-solid fa-chart-pie text-amber-500 text-2xl"></i> BI & Tools
+
+            <div class="p-6 bg-slate-50 border border-slate-200 rounded-2xl shadow-sm hover:-translate-y-1 transition-transform">
+                <h3 class="text-[#0F172A] font-bold text-sm mb-4 flex flex-col items-center gap-2 border-b border-slate-200 pb-4 text-center">
+                    <i class="fa-solid fa-chart-pie text-amber-500 text-2xl"></i> BI, Cloud &amp; AI Workflow
                 </h3>
                 <ul class="text-[11px] sm:text-xs text-slate-600 font-light space-y-2 list-disc pl-4">
-                    <li>Looker Studio</li>
-                    <li>Advanced Spreadsheets</li>
+                    <li>Looker Studio &amp; Executive BI</li>
+                    <li>AI-Assisted System Delivery</li>
                     <li>Git Version Control</li>
-                    <li>Vercel Cloud</li>
+                    <li>Vercel Cloud Deployment</li>
                 </ul>
             </div>
         </div>
@@ -1123,71 +1556,27 @@
 
 
 <!-- ========================================================= -->
-<section id="hr-portfolio" class="bg-white border-b border-slate-200 py-14 md:py-20" aria-labelledby="hr-portfolio-title">
-<div class="max-w-6xl mx-auto px-5 md:px-8">
-<p class="text-sm font-bold text-sky-700 mb-2">ผลงานเสริม · RepairOps</p>
-<h2 id="hr-portfolio-title" class="text-3xl md:text-5xl font-extrabold mb-4">HR และตารางเวรพนักงาน</h2>
-<p class="text-lg text-slate-600 mb-8 max-w-3xl">ออกแบบระบบ HR สำหรับทีมหลายสาขา ให้พนักงานลงเวลาและยื่นลา ผู้จัดการจัดกะและอนุมัติคำขอ ส่วน HR ตรวจสอบข้อมูลและสรุปยอดสำหรับรอบเงินเดือนได้ในระบบเดียว</p>
-<div class="grid sm:grid-cols-2 gap-4 mb-8">
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-<h3 class="font-extrabold mb-2">เช็กอินและประวัติเข้างาน</h3>
-<p class="text-sm leading-relaxed text-slate-600">บันทึกเวลาเข้า–ออก ตรวจพิกัดตามรัศมีสาขา และดูประวัติรายวันหรือรายเดือน พนักงานที่เช็กอินนอกพื้นที่ระบุเหตุผลเพื่อส่งให้ผู้จัดการอนุมัติได้</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-<h3 class="font-extrabold mb-2">จัดกะ วันหยุด และอนุมัติลา</h3>
-<p class="text-sm leading-relaxed text-slate-600">จัดตารางเวรรายเดือน กำหนดเวลาเข้างานและวันหยุดรายคน เลือกว่าจะหยุดตามปฏิทินหรือไม่ พร้อมตรวจและอนุมัติคำขอลา</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-<h3 class="font-extrabold mb-2">ภาพรวม HR และตรวจสอบอุปกรณ์</h3>
-<p class="text-sm leading-relaxed text-slate-600">ดูยอดมาทำงาน ขาด ลา และสายแยกตามสาขา ตรวจสอบประวัติอุปกรณ์ที่ใช้ล็อกอินเพื่อช่วยตรวจจับการลงเวลาแทนกันหรือการใช้งานผิดปกติ</p>
-</article>
-<article class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-<h3 class="font-extrabold mb-2">เงินเดือนและ OT</h3>
-<p class="text-sm leading-relaxed text-slate-600">ใช้ข้อมูลเวลาเข้างานและชั่วโมงล่วงเวลาที่ผ่านการอนุมัติประกอบการคำนวณเงินเดือนและค่า OT รายเดือน พร้อมดูยอดสะสมรายปี</p>
-</article>
-</div>
-<figure class="rounded-xl bg-white border p-4">
-<div class="overflow-x-auto">
-<table class="w-full text-left text-xs whitespace-nowrap">
-<caption class="text-left font-bold text-sm mb-3">ตารางเวรรายเดือน · ตัวอย่างหนึ่งสัปดาห์</caption>
-<thead class="bg-slate-100"><tr><th scope="col" class="p-2">พนักงาน</th><th scope="col" class="p-2">จ.–ศ.</th><th scope="col" class="p-2">ส.</th><th scope="col" class="p-2">อา.</th></tr></thead>
-<tbody><tr class="border-b"><th scope="row" class="p-2">พนักงาน A</th><td class="p-2">08:00</td><td class="p-2">08:00</td><td class="p-2">หยุด</td></tr><tr><th scope="row" class="p-2">พนักงาน B</th><td class="p-2">09:00</td><td class="p-2">หยุด</td><td class="p-2">หยุด</td></tr></tbody>
-</table>
-</div>
-</figure>
-</div>
-<div class="grid md:grid-cols-2 gap-4 mt-8">
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-<img src="assets/portfolio/hr-attendance.png" class="block w-full h-auto" loading="lazy" alt="HR attendance and employee management system">
-<figcaption class="px-4 py-3 text-sm font-semibold text-slate-700">HR attendance and employee management</figcaption>
-</figure>
-<figure class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-<img src="assets/portfolio/hr-operations.png" class="block w-full h-auto" loading="lazy" alt="HR operations and employee records system">
-<figcaption class="px-4 py-3 text-sm font-semibold text-slate-700">HR operations and employee records</figcaption>
-</figure>
-</div>
-</section>
 <!-- OTHER EXPERIENCE & FOOTER -->
 <!-- ========================================================= -->
 
 <footer id="contact" class="bg-[#0F172A] text-white pt-20 pb-10 text-center">
     <div class="max-w-4xl mx-auto px-6">
-        
+
         <div class="mb-20 no-print">
-            <h3 class="text-sm font-bold text-slate-500 tracking-widest uppercase mb-4">OTHER EXPERIENCE</h3>
+            <h3 class="text-sm font-bold text-slate-400 tracking-widest uppercase mb-4">OTHER EXPERIENCE</h3>
             <div class="flex flex-wrap justify-center gap-4 text-slate-300 font-light text-sm mb-6">
                 <span class="bg-slate-800 px-3 py-1 rounded">Marketing Management</span>
                 <span class="bg-slate-800 px-3 py-1 rounded">Business Strategy</span>
-                <span class="bg-slate-800 px-3 py-1 rounded">Growth & Performance</span>
+                <span class="bg-slate-800 px-3 py-1 rounded">Growth &amp; Performance</span>
             </div>
-            <a href="https://panich-dev.github.io/marketing_portfolio/" target="_blank" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-full transition-all text-sm font-bold shadow-md uppercase tracking-wide">
+            <a href="https://panich-dev.github.io/marketing_portfolio/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-8 py-3 rounded-full transition-all text-sm font-bold shadow-md uppercase tracking-wide">
                 View Marketing Experience <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
         </div>
 
         <h2 class="text-3xl font-extrabold mb-6">Let's Connect</h2>
         <div class="flex flex-wrap justify-center items-center gap-4 mb-12">
-            <a href="tel:0882683898" class="flex items-center gap-2 bg-white/10 hover:bg-white text-white hover:text-[#0F172A] px-6 py-3 rounded-full transition-all text-sm font-medium border border-white/20">
+            <a href="tel:+66882683898" class="flex items-center gap-2 bg-white/10 hover:bg-white text-white hover:text-[#0F172A] px-6 py-3 rounded-full transition-all text-sm font-medium border border-white/20">
                 <i class="fa-solid fa-phone"></i> 088 268 3898
             </a>
             <a href="mailto:gm_panich@hotmail.com" class="flex items-center gap-2 bg-white/10 hover:bg-white text-white hover:text-[#0F172A] px-6 py-3 rounded-full transition-all text-sm font-medium border border-white/20">
@@ -1202,6 +1591,23 @@
         </div>
     </div>
 </footer>
+
+
+<!-- ========================================================= -->
+<!-- UNIVERSAL IMAGE LIGHTBOX MODAL                            -->
+<!-- ========================================================= -->
+
+<dialog id="portfolio-image-viewer" class="w-[96vw] max-w-6xl max-h-[94vh] rounded-2xl border border-slate-200 p-0 backdrop:bg-slate-950/85 no-print shadow-2xl" aria-label="ภาพหน้าจอขยาย">
+    <form method="dialog" class="sticky top-0 flex items-center justify-between bg-white border-b border-slate-200 px-4 py-2.5 z-10">
+        <span id="viewer-caption" class="text-xs sm:text-sm font-semibold text-slate-700 truncate pr-4"></span>
+        <button autofocus class="rounded-lg bg-[#0F172A] hover:bg-blue-600 transition px-4 py-1.5 text-xs font-bold text-white cursor-pointer shrink-0">
+            ปิดภาพ (ESC)
+        </button>
+    </form>
+    <div class="p-3 sm:p-5 bg-slate-100 flex justify-center items-center overflow-auto">
+        <img id="viewer-img" alt="" class="block max-w-full max-h-[82vh] w-auto h-auto rounded-lg shadow-md">
+    </div>
+</dialog>
 
 
 <!-- ========================================================= -->
@@ -1234,6 +1640,38 @@
             icon.classList.add('fa-bars');
         });
     });
+
+    // Universal Image Lightbox (supports both .tern-zoom buttons and .zoomable-img images)
+    (() => {
+        const viewer = document.getElementById('portfolio-image-viewer');
+        const enlarged = document.getElementById('viewer-img');
+        const caption = document.getElementById('viewer-caption');
+
+        const openViewer = (imgEl) => {
+            if (!imgEl) return;
+            enlarged.src = imgEl.currentSrc || imgEl.src;
+            enlarged.alt = imgEl.alt || 'Portfolio Screenshot';
+            caption.textContent = imgEl.alt || 'Portfolio Screenshot';
+            viewer.showModal();
+        };
+
+        document.querySelectorAll('.tern-zoom').forEach((trigger) => {
+            trigger.addEventListener('click', () => openViewer(trigger.querySelector('img')));
+        });
+
+        document.querySelectorAll('img.zoomable-img').forEach((imgEl) => {
+            imgEl.addEventListener('click', () => openViewer(imgEl));
+        });
+
+        // Close when clicking outside the image/dialog content
+        viewer.addEventListener('click', (e) => {
+            if (e.target === viewer) viewer.close();
+        });
+
+        viewer.addEventListener('close', () => {
+            enlarged.removeAttribute('src');
+        });
+    })();
 
     // Image Fallback
     document.querySelectorAll('img').forEach(img => {
